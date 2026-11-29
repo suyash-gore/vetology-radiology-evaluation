@@ -1,5 +1,9 @@
 name: Build journal manuscript
 
+concurrency:
+  group: manuscript-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -39,9 +43,10 @@ jobs:
           assert "No radiographic images" in s
           print("Markdown validation passed:", len(s.split()), "words")
           PY
-      - name: Build editable DOCX and review PDF
+      - name: Build editable DOCX, review PDF and blinded manuscript
         run: |
           python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --pdf
+          python paper/tools/build_blinded.py
       - name: Verify generated files
         run: |
           test -s paper/Research_Paper_Final_Candidate_v1.0.docx
