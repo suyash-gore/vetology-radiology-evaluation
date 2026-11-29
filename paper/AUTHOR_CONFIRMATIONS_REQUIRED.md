@@ -25,11 +25,11 @@ The author has supplied the factual confirmations previously outstanding. They h
 
 The current Veterinary Radiology & Ultrasound author instructions require a deanonymized and anonymized editable manuscript, continuous line numbering, a title page with corresponding-author postal address and email, 3–5 keywords not already in the title or abstract, a data-accessibility statement, an ORCID for each author, and the Animal Use and Financial Disclosure form. The abstract must be unstructured and no more than 250 words; Original Investigation limit is 6,000 words. Figures may be separate high-resolution PNG/TIFF/EPS files. The keyword list has been changed to five terms that do not repeat the title/abstract.
 
-**Not available in the supplied author confirmations or prior context:** corresponding-author email, postal address, and ORCID. These must not be fabricated. No ORCID is currently recorded.
+**Not available in the supplied author confirmations or prior context:** corresponding-author email, postal address, and ORCID. These must not be fabricated. No ORCID is currently recorded. Written permission from each named acknowledgements contributor has also not been confirmed in the available record; the journal expressly requires written permission for named acknowledgements.
 
 ## Remaining work is production/editorial, not another author questionnaire
 
-1. Rebuild the deanonymized DOCX/PDF and anonymized DOCX from the updated canonical Markdown; verify line numbering and removal of author-identifying details.
+1. DOCX, PDF and anonymized DOCX have now been regenerated and committed by a successful GitHub Actions run. Visual page-by-page review and a final anonymization inspection remain.
 2. Re-run statistical and manuscript-to-output consistency checks after editorial changes.
 3. Inspect the rebuilt documents page by page, including tables, figures, references and supplementary material.
 4. Supply corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form without claiming an ethics approval that was not obtained.
@@ -39,4 +39,4 @@ The current Veterinary Radiology & Ultrasound author instructions require a dean
 ## Status
 
 **Author clarifications: complete. Research content and declarations: updated.**  
-**Formal journal submission readiness: pending document production, verification, repository confidentiality audit and the journal's ethics/forms determination.**
+**Formal journal submission readiness: pending author contact/ORCID details, written permissions for named acknowledgements, journal ethics determination, Animal Use/Financial Disclosure form, visual document review and post-edit numerical consistency checks.**
