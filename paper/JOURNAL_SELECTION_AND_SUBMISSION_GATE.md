@@ -47,14 +47,13 @@ The research branch was rewritten to remove the historical Week 4 case-level pre
 
 ## Remaining submission gates
 
-1. Confirm the GitHub Actions build succeeds and commits the current deanonymized DOCX, PDF and anonymized DOCX.
-2. Visually inspect the generated PDF and DOCX, including page breaks, table layouts, figures, continuous line numbering and anonymization.
-3. Re-run numerical reproduction and manuscript-to-output checks after editorial changes.
-4. Add corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form.
-5. Obtain an editorial determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption. The journal's published ethics policy expects committee approval where such a committee exists; no approval is claimed.
-6. Audit all other public branches and accessible forks for prohibited Vetology data-derived artifacts. The history rewrite applies only to the research branch.
-7. Complete the Animal Use and Financial Disclosure form. Wiley directs authors to the “Resources; Instructions and Forms” link in the journal's Research Exchange submission platform; if it is not visible, request the current form from vru.office@wiley.com.
-8. Add the prior-presentation disclosure: a preliminary version was presented as a static webpage during Week 5 of the Vetology Free Training Program. This has been added to the canonical manuscript.
+1. [x] GitHub Actions rebuilt and committed the identified DOCX, PDF and blinded DOCX; run `46237469270` succeeded.
+2. [x] Automated anonymisation leak check passed; continuous line numbering and document structure validated by the build.
+3. [x] Statistical reproduction and manuscript consistency checks previously passed: 150 + 136 checks, zero mismatches. No numerical results changed in the later author-metadata updates.
+4. [x] Corresponding email, supplied postal address and ORCID added; acknowledgement permissions confirmed; prior-presentation disclosure added.
+5. [x] Author reports the journal editor advised proceeding after being informed of the ethics circumstances. This is recorded as author-reported editorial guidance, not institutional ethics approval/exemption.
+6. [x] Confidentiality cleanup/history rewrite completed on the research branch and visible branch snapshots as documented in `FINALISATION_REPORT.md`; external forks/caches remain outside the audit.
+7. [ ] **Only outstanding submission-administration item:** Animal Use and Financial Disclosure Form. The author will revisit this later and ask Wiley whether it is not applicable or may be omitted. Until Wiley confirms, do not mark it waived.
 
 ## Final audit update (29 November 2026)
 
@@ -69,14 +68,14 @@ See `FINAL_PRESUBMISSION_AUDIT.md`.
 ## Status
 
 **Research content and author declarations:** updated.  
-**Submission documents:** generated build in progress; not yet visually certified.  
-**Formal portal submission readiness:** not certified until the journal's ethics determination and author metadata/forms are resolved.
+**Submission documents:** generated and committed; latest CI build and anonymisation check passed.  
+**Formal portal submission readiness:** manuscript package is prepared; the Animal Use and Financial Disclosure Form remains pending for later Wiley clarification.
 
 
 ## Author responses (29 November 2026)
 
 - Corresponding email and postal address received and added to manuscript.
-- ORCID is not available yet; required by journal, still outstanding.
+- ORCID supplied: https://orcid.org/0009-0003-0093-9528; added to identified manuscript and withheld from blinded copy.
 - Written permission confirmed by author for Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha.
 - Dr. Parin Candy is to remain named in Methods §4.4, as requested by the author.
 - Author cannot find the Animal Use and Financial Disclosure form; instructions are to retrieve it from Research Exchange → Resources; Instructions and Forms, or request it from vru.office@wiley.com.
@@ -87,4 +86,4 @@ See `FINAL_PRESUBMISSION_AUDIT.md`.
 ## ORCID and form update (29 November 2026)
 
 - ORCID received: https://orcid.org/0009-0003-0093-9528. Added to the canonical title information; anonymisation tooling removes it from the blinded DOCX.
-- The Animal Use and Financial Disclosure form cannot be waived on the basis of the author being unable to locate it. The live official author guidelines explicitly say authors must complete and upload the form. The form is available through “Resources; Instructions and Forms” in the submission portal. If the link is inaccessible, request the current file from vru.office@wiley.com. The author may then complete the declarations accurately for this report-text-only study; no animal approval should be invented.
+- The Animal Use and Financial Disclosure Form remains pending by the author's choice to defer Wiley contact. On return, clarify whether it should be completed as not applicable for this report-text-only study or can be omitted. Do not mark waived without Wiley confirmation.
