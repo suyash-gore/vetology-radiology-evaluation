@@ -8,6 +8,12 @@ This document is the working technical record for the Vetology training project.
 
 Statements corrected during the Week 5 closeout are marked *(corrected in Week 5 closeout)*. Do not describe untested integrations or unfinished functionality as complete.
 
+**How to read this document.** Sections 1–18 were written as each programme week was completed, so they describe the state of the project at that time. Section 19 summarises the final research study. Where an earlier section and Section 19 or the canonical manuscript (`paper/Research_Paper_Final_Candidate_v1.0.md`) differ, the later source takes precedence.
+
+**Terminology.**
+- **"Gold Standard"** is the historical project name for the **Matrix 2** reference: a three-reviewer, majority-vote research-team reference. It is not clinical ground truth, radiologist adjudication or expert consensus (Section 19.2).
+- **Matrix 1** is the original Vetology radiologist-created labels.
+
 ## 1. Project background and objectives
 
 The project evaluates whether LLMs can classify diagnostic conditions from veterinary radiology reports. The workflow includes:
@@ -19,7 +25,7 @@ The project evaluates whether LLMs can classify diagnostic conditions from veter
 - comparing predictions against reference labels;
 - reviewing errors and documenting limitations.
 
-The training program ultimately covers three input datasets, application rebuilding, presentations, and a research paper. The current implementation is the canine thorax application (Week 4) and its independent rebuild (Week 5).
+The training programme covered three input datasets (Canine Thorax, Feline Thorax and Canine Abdomen), an independent application rebuild, a second model provider, and a research paper. The models classify report **text** only. No radiographic images are supplied or analysed, and the project does not evaluate clinical diagnosis or clinical readiness.
 
 ## 2. Dataset overview and data handling
 
@@ -30,7 +36,7 @@ The training program ultimately covers three input datasets, application rebuild
 - Evaluation convention: `Positive` / `Negative`.
 - Two independent evaluation workflows, each with its own input and reference labels:
   - **Matrix 1 — original Vetology scoring vs LLM:** `Vetology_Matrix1_First100_Encoded.xlsx`; the 20 original Vetology condition scores are the reference labels.
-  - **Matrix 2 — Gold Standard vs LLM:** `1_canine_thorax_gold_standard_score_draft.xlsx`; the 20 approved Gold Standard scores are the reference labels.
+  - **Matrix 2 — Gold Standard vs LLM:** `1_canine_thorax_gold_standard_score_draft.xlsx`; the 20 approved Gold Standard scores are the reference labels. These labels are the three-reviewer majority-vote research reference described in Section 19.2. Reviewers could see the Matrix 1 labels, so the two references are not independent.
 
 Reference labels are kept separate from LLM inputs and prediction outputs. Existing legacy Abnormal/Normal labels are not treated as ground truth. The separate manually scored dataset is not an input to either workflow.
 
@@ -316,7 +322,13 @@ Record only feedback actually received. No new advisor feedback is asserted in t
 
 ## 15. Week-by-week history and future work
 
-See `weekly_progress.md`. Later program work includes the presentation, the two remaining datasets, multi-dataset evaluation, the research paper, the final presentation, and closeout. Authorized veterinary adjudication of the mismatch registers remains pending; preserve baseline labels and predictions until approved.
+See `weekly_progress.md`. The two further datasets were evaluated in Week 7 (Section 18), and the research paper was completed as a final-content candidate in Week 8 (Section 19). Authorized veterinary adjudication of the mismatch registers was not performed; preserve the baseline labels and predictions unchanged.
+
+Future research directions are listed in the manuscript (Section 9 and Section 8.1):
+- independent, retained reviewer annotations;
+- held-out and larger representative samples;
+- controlled tests of uncertainty rules;
+- designed repeat runs.
 
 ## 16. Security and repository hygiene
 
@@ -328,6 +340,12 @@ Do not commit or publish:
 - local virtual environments.
 
 `*.xlsx`, `*.jsonl` and `data/` are gitignored. Check `git status` and staged files before every commit.
+
+**Confidentiality cleanup (2026-11-29).** The author rewrote the research branch to remove historical case-level Week 4 files and to redact the source-workbook names and digests from the committed Week 7 run manifests. The removed files were:
+- `src/week_04/case1_raw_response.json`;
+- `outputs/week_04/matrix_1/single_case_test.json`.
+
+Three Week 5 tests and the Week 4 `test_response_validator.py` still reference these fixtures, so they now error or fail in a fresh checkout (see the root `README.md`, Tests). The code under test was not changed.
 
 ## 17. Week 7 — Gemini model evaluation
 
@@ -370,7 +388,7 @@ Only `findings`, `conclusions` and `recommendations` (the original radiologist r
   - **Fatal:** HTTP 400/401/403/404 and configuration errors. Not retried; the batch stops (exit code 6 or 2) and the case stays pending.
   - **Transient:** HTTP 408/429/500/502/503/504, network timeouts and network errors without an HTTP status (treated like 408). Bounded exponential backoff before the next attempt: `min(2 s × 2^(n−1), 30 s)`, which is 2 s with the default two attempts. `Retry-After` is not used.
   - **Retryable:** everything else, including validation failures, malformed JSON and empty responses. Retried immediately, as in Week 5.
-- Run manifest: the identity (workflow, provider, model, temperature, MIME type, prompt version and digests, LLM input fields, input file name, SHA-256 and worksheet) is fixed for a predictions file, and a resumed run with a different identity is refused. Each run entry records UTC start/end, status, requested limit, cases selected, timeout, the full retry policy, package versions and summary counts. The manifest is written atomically and never contains the API key, report text or reference labels.
+- Run manifest: the identity (workflow, provider, model, temperature, MIME type, prompt version and digests, LLM input fields, input file name, SHA-256 and worksheet) is fixed for a predictions file, and a resumed run with a different identity is refused. Each run entry records UTC start/end, status, requested limit, cases selected, timeout, the full retry policy, package versions and summary counts. The manifest is written atomically and never contains the API key, report text or reference labels. In the copies committed to the repository, the input-workbook fields are redacted (`null`) for confidentiality (Section 16).
 
 ### 17.7 Independent Matrix 1 and Matrix 2 workflows
 Matrix 1 (original Vetology reference; exactly 100 cases, no `--limit`) and Matrix 2 (Gold Standard reference; `--limit` accepted) keep their Week 5 inputs, case-count rules and evaluation workbook names. Outputs go to `outputs/week_07/matrix_1|matrix_2/` and comparison workbooks to `outputs/week_07/comparison/matrix_1|matrix_2/`. The isolation guard resolves paths (so symlinks and `..` cannot escape) and refuses writes outside `outputs/week_07/`, writes into `outputs/week_04/`, `outputs/week_05/`, `data/`, `src/` or `.git`, and writes into the other workflow's folders or the other output area.
@@ -501,14 +519,74 @@ Workflows are identified as `<application>/<workflow>`. The default policy holds
 
 ### 18.9 Real-data validation and status
 - **The four supplied workbooks validate cleanly** (details in `testing_log.md`): `Sheet1`, 100 unique CaseIDs each, blank Gold Standard rows skipped, loaders in agreement, correct normalisation counts, and identical cases and report text across the matrices.
-- **Live model runs have not been executed yet:**
-  - the approved prompts are now registered; the runs need `OPENAI_API_KEY` in the local `.env`;
-  - no Feline Thorax or Canine Abdomen model results exist yet;
-  - the offline end-to-end run used a fake classifier and stand-in prompt, so it demonstrates the pipeline only.
+- **Live runs:** one shared GPT-4.1 mini batch per application was executed locally on 2026-11-21, with 100/100 cases each, and evaluated against both matrices. The run manifests are committed; the predictions and workbooks are confidential.
+  - *Correction:* an earlier version of this section said the live runs had not been executed. That described the state before 2026-11-21.
+- **Results** (manuscript Tables 3b and 3c; verified against `07_statistical_results.json`):
+
+| Evaluation | Reference | TP / FN / FP / TN | Accuracy | Sensitivity | Specificity | Precision | F1 |
+|---|---|---|---:|---:|---:|---:|---:|
+| Feline Thorax (EVAL-11) | Matrix 1 | 29 / 505 / 37 / 1,529 | 74.19% | 5.43% | 97.64% | 43.94% | 9.67% |
+| Feline Thorax (EVAL-12) | Matrix 2 | 58 / 59 / 8 / 1,975 | 96.81% | 49.57% | 99.60% | 87.88% | 63.39% |
+| Canine Abdomen (EVAL-13) | Matrix 1 | 34 / 246 / 23 / 697 | 73.10% | 12.14% | 96.81% | 59.65% | 20.18% |
+| Canine Abdomen (EVAL-14) | Matrix 2 | 53 / 28 / 4 / 915 | 96.80% | 65.43% | 99.56% | 92.98% | 76.81% |
+
+Because each application used one shared prediction batch, the Matrix 1 and Matrix 2 rows for the same application are paired comparisons on identical predictions. They are still pilot results on a convenience sample and say nothing about clinical readiness.
 
 
-## 19. Week 8 — research paper (summary)
+## 19. Week 8 — research study and manuscript (final summary)
 
-The research knowledge base (`Vetology_Research_Knowledge_Base/`), the statistical analysis (`analysis/week08_statistics.py`, with aggregate outputs in `Vetology_Research_Knowledge_Base/04_Evidence_and_Artifacts/07_*`) and the manuscript drafts (`paper/`, current v0.3) are on `week-08/research-paper-development`.
+### 19.1 Outputs
+- **Research knowledge base:** `Vetology_Research_Knowledge_Base/`. It holds the evidence inventory, the run register, the confusion-matrix and per-condition registers, the literature evidence matrix and a provisional FLAIR checklist crosswalk.
+- **Statistical analysis:** `analysis/week08_statistics.py` and its unit tests. The aggregate outputs are `Vetology_Research_Knowledge_Base/04_Evidence_and_Artifacts/07_Statistical_Analysis_Results.md` and `07_statistical_results.json`.
+  - The script needs the confidential case-level bundle at run time.
+  - It aborts if any recomputed confusion count differs from the registered value.
+- **Manuscript:** `paper/Research_Paper_Final_Candidate_v1.0.md` is the canonical source. The identified DOCX and PDF and the anonymised DOCX are generated from it by `paper/tools/` and the GitHub Actions workflow `.github/workflows/build-manuscript.yml`. Drafts v0.1–v0.9 are kept unchanged.
+- No application code changed in Week 8.
 
-The Matrix 2 Gold Standard was produced by three research-team reviewers through independent annotation and majority vote (≥ 2 of 3). The individual files were deleted, so inter-reviewer reliability cannot be computed (`docs/DECISION_LOG.md` D-074). No application code changed in Week 8.
+### 19.2 Reference-label workflows
+- **Matrix 1:** the original Vetology radiologist-created labels. The labelling protocol was not available.
+- **Matrix 2:** produced by three research-team reviewers (the author, Zach Tungate and Akshay Rathod), who each labelled every condition independently, followed by a majority vote (at least 2 of 3; D-074).
+  - Reviewers did not see model outputs but **could see the Matrix 1 labels**, so anchoring or incorporation bias cannot be excluded.
+  - The individual reviewer files were deleted, so **inter-reviewer reliability cannot be calculated**.
+  - Reviewer qualifications were not available.
+  - Matrix 2 is not clinical ground truth, radiologist adjudication or expert consensus.
+
+### 19.3 Design
+**Evaluations.** There are ten reference-based evaluations (EVAL-01/02, 05/06, 07/08, 11/12 and 13/14).
+- **Feline Thorax and Canine Abdomen:** one shared prediction batch each, scored against both matrices.
+- **Canine Thorax:** a separate batch for each matrix.
+  - An **exploratory common-batch rescoring** of both Week 5 batches is reported alongside the original separate-batch results and does not replace them.
+  - The author's decision is to report both views and not designate a primary batch (D-079).
+
+**Sampling.** Each dataset is the first 100 populated records, a convenience sample.
+
+**Prompt development.** Prompt-development cases overlapped with the evaluation sets:
+- Canine Thorax and Feline Thorax: cases 3, 4, 5, 7 and 8;
+- Canine Abdomen: cases 13–17.
+
+The owner states that this review used report text and model predictions, and that the Canine Abdomen keyword analysis used only CaseID and the three original report fields.
+
+### 19.4 Statistical methods
+- Report-level cluster bootstrap: B = 10,000, seed 20261128, percentile 95% intervals.
+- 95% Wilson intervals per condition.
+- Paired contrasts only on shared predictions.
+- Positive and negative agreement plus Cohen's κ between the two reference sets.
+- Exploratory exact McNemar tests with Holm adjustment for the Canine Thorax model comparison.
+
+Some settings were finalised during the analysis rather than pre-specified (D-068, D-072, D-073).
+
+### 19.5 Principal findings
+Full results are in the manuscript.
+- Specificity was at least 96.0% in all ten evaluations.
+- With shared predictions, sensitivity against Matrix 1 versus Matrix 2 was:
+  - Feline Thorax: 5.43% versus 49.57%;
+  - Canine Abdomen: 12.14% versus 65.43%.
+- Canine Thorax Week 5 sensitivity was 12.01% versus 79.75% in separate batches, and 12.01% versus 79.11% in the exploratory common-batch rescoring.
+- Reference positive agreement was 12–24% (κ 0.03–0.13).
+- Measured performance therefore depends strongly on the reference workflow, and neither reference is established as clinical ground truth.
+
+### 19.6 Publication status (2026-11-29)
+- **Working target:** *Veterinary Radiology & Ultrasound*, Original Investigation. The manuscript has not been submitted or accepted.
+- **Outstanding item:** the Animal Use and Financial Disclosure Form (`paper/REMINDER_PENDING_WILEY_FORM.md`).
+- **Ethics:** no separate institutional ethics approval or exemption was obtained. The author reports that the journal editor advised proceeding.
+- **Records:** `paper/FINAL_PRESUBMISSION_AUDIT.md` and `paper/AUTHOR_CONFIRMATIONS_REQUIRED.md`.

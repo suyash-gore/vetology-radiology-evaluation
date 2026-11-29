@@ -264,6 +264,7 @@ Branch `week-07/feline-thorax-and-canine-abdomen`. The Week 7 engine is now appl
 ### Not done (blocked)
 - **Live OpenAI runs:** blocked until the approved Feline Thorax V1.1 and Canine Abdomen V1.2 prompt files and their SHA-256 digests are supplied and registered. No `OPENAI_API_KEY` was available in the development container either.
 - **No Feline Thorax or Canine Abdomen model results exist yet.**
+- *Later status:* the live Feline Thorax and Canine Abdomen OpenAI runs were executed locally on 2026-11-21 and evaluated against both matrices (`docs/project_documentation.md` §18.9). This entry records the state at the time it was written.
 
 ### Dependencies
 - None changed. `langchain-openai==1.7.2`, `openai==3.49.0`, `langchain-core`, `httpx` and `openpyxl` were already pinned.
@@ -417,3 +418,30 @@ Owner-approved corrections (D-065, D-066). The supplied originals are kept byte-
 - 150 manuscript-vs-JSON checks and 136 independent recomputations found 0 mismatches.
 - The confidentiality scan of the tracked tree and the path history found no confidential material.
 - Details: `paper/FINAL_PRESUBMISSION_AUDIT.md`.
+
+## Documentation — final review and revision (2026-11-29)
+
+### Changed
+- **`README.md`:** rewritten as the project entry point. It now covers:
+  - research overview, methodology summary and key findings, taken from the canonical manuscript;
+  - limitations and publication status;
+  - a verified repository structure and setup and reproduction instructions;
+  - current test status and a documentation index.
+
+  The stale content it replaces:
+  - the manuscript was listed as "v0.2";
+  - the tree listed files that no longer exist (`case1_raw_response.json`, `outputs/week_04/...`);
+  - it omitted `analysis/`, `paper/`, the knowledge base and the workflow.
+- **`docs/project_documentation.md`:**
+  - added a reading guide and Matrix 1 / Matrix 2 terminology;
+  - corrected §18.9: the Feline Thorax and Canine Abdomen live runs were executed on 2026-11-21, and the results are now included;
+  - replaced §19 (previously "current v0.3") with the final study summary;
+  - noted the redacted committed run manifests and the 2026-11-29 confidentiality cleanup.
+- **`docs/DECISION_LOG.md`:**
+  - added a Week 8 heading;
+  - added D-079 (both Canine Thorax views reported; no primary batch) and D-080 (owner clarification on the Canine Abdomen keyword analysis);
+  - marked D-070 superseded.
+- **`docs/weekly_progress.md`, `docs/testing_log.md` and this changelog:** dated status notes and a final verification record.
+
+### Not changed
+- The manuscript, scientific results, datasets, analytical outputs, code and generated documents.

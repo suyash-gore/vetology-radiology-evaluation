@@ -119,7 +119,7 @@
 
 Not yet documented as completed in this project record. Add implementation, tests, advisor feedback, decisions, and deliverables as each week's work is performed.
 
-*Update (2026-11-21):* Week 7 is completed and recorded in its own section below. Weeks 6 and 8–10 remain undocumented as completed.
+*Update (2026-11-29):* Week 7 and Week 8 are recorded in their own sections below. No separate Week 6 deliverable is recorded in this project record (`src/week_06/` holds only a placeholder). Work after Week 8 is not recorded here.
 
 
 ## Week 4 closeout status — 2026-11-08
@@ -174,6 +174,7 @@ The Week 4 application and optional JSON prompt-configuration task are implement
   - Feline V1.2 and Abdomen V1.4 are the active versions.
   - Both corrected versions are active and pinned; the originals are kept for provenance.
 - **The live OpenAI runs have not been executed yet**; they are to be run locally.
+- *Later status:* the live Feline Thorax and Canine Abdomen OpenAI runs were executed locally on 2026-11-21 and evaluated against both matrices (`docs/project_documentation.md` §18.9). This entry records the state at the time it was written.
 - **No Feline Thorax or Canine Abdomen model results exist yet.** The offline end-to-end run used a fake classifier and is not an evaluation result.
 - The live runs need `OPENAI_API_KEY` in the local `.env`.
 
@@ -202,3 +203,19 @@ The Week 4 application and optional JSON prompt-configuration task are implement
 ### Week 8 — manuscript v0.3 (2026-11-28)
 - Gold Standard methodology confirmed (three-reviewer independent annotation, majority vote) and documented. Individual files deleted, so no inter-reviewer reliability is available.
 - Complete manuscript draft v0.3 written. It is not submission-ready: author, ethics, data-permission, reference and venue details remain open.
+
+### Week 8 — manuscript finalisation (2026-11-29)
+- **Drafts v0.4–v0.9:** completed. They condensed the text, added Figures 1–3 and introduced the proposed verification and governed-feedback concept, which is hypothetical only.
+- **Final-content candidate v1.0:**
+  - `paper/Research_Paper_Final_Candidate_v1.0.md`, with an identified DOCX and PDF and an anonymised DOCX built by `paper/tools/` and GitHub Actions;
+  - statistics reproduced and every manuscript table verified (`paper/FINALISATION_REPORT.md`, `paper/FINAL_PRESUBMISSION_AUDIT.md`).
+- **Author declarations recorded:**
+  - independent researcher;
+  - no institutional ethics approval or exemption;
+  - Vetology data-use and publication permission;
+  - no research funding;
+  - competing interests;
+  - AI-tool disclosure.
+- **Both Canine Thorax views are reported** (D-079).
+- **Working target journal:** *Veterinary Radiology & Ultrasound*, Original Investigation. Not yet submitted.
+- **Open:** the journal's Animal Use and Financial Disclosure Form (`paper/REMINDER_PENDING_WILEY_FORM.md`).

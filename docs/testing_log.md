@@ -2,6 +2,8 @@
 
 This log distinguishes user-reported live tests, offline tests, and work that has not yet been verified. Do not infer a successful test from the existence of a script or output file.
 
+Entries are dated records of the state at the time. The most recent verification is the final record at the end of this file.
+
 | Week / Block | Component | Test / evidence | Result | Notes |
 |---|---|---|---|---|
 | 2 | `main.py` | Run against canine thorax workbook | Passed (user-reported) | Detected 20 condition columns and generated output workbook. |
@@ -294,6 +296,7 @@ These numbers measure the pipeline, not model quality.
 
 ### Not executed
 - **Live OpenAI batch runs for Feline Thorax and Canine Abdomen:** at the time of this record the approved prompts were pending, so the CLI refused with exit 2 before writing anything, as verified. No `OPENAI_API_KEY` was available in the container either. (The prompts were registered later the same day; see the next record.)
+- *Later status:* the live Feline Thorax and Canine Abdomen OpenAI runs were executed locally on 2026-11-21 and evaluated against both matrices (`docs/project_documentation.md` §18.9). This entry records the state at the time it was written.
 
 ## Week 7 extension — approved prompt registration: verification record (2026-11-21)
 
@@ -425,3 +428,35 @@ No Python code changed. Week 5/7 suites not rerun.
 | `python -m unittest analysis/test_week08_statistics.py` | 9 tests OK |
 | Manuscript v0.4 Tables 3, 4, 5, 7 and 8, the rescoring values and the Supplementary S1 counts vs `07_statistical_results.json` | 0 mismatches |
 | v0.1–v0.3 drafts | Unchanged (git diff empty) |
+
+## Final verification record (2026-11-29)
+
+**Environment:** Linux cloud container, Python 3.13.18. The packages in `requirements.txt` were installed for this run (numpy 2.5.3 was already present). All runs were offline, with no API key and no model request.
+
+### Manuscript and statistics (from the v1.0 finalisation and the final pre-submission audit)
+
+| Check | Result |
+|---|---|
+| `analysis/week08_statistics.py` rerun on the confidential bundle (held outside the repository) | Built-in count validation passed. The JSON output is identical to the committed `07_statistical_results.json` apart from the generation timestamp. |
+| Manuscript tables and Supplementary Table S1 vs `07_statistical_results.json` | 150 automated checks, 0 mismatches |
+| Independent recomputation of all derived metrics from the confusion counts | 136 checks, 0 failures |
+| Anonymised manuscript | The build-time identifier check passes (`paper/tools/build_blinded.py`) |
+
+Details: `paper/FINALISATION_REPORT.md` and `paper/FINAL_PRESUBMISSION_AUDIT.md`.
+
+### Automated test suites (documentation review, 2026-11-29)
+
+| Command | Result |
+|---|---|
+| `python -m unittest analysis/test_week08_statistics.py` | 9 run, OK |
+| `PYTHONPATH=src python -m unittest discover -s src/week_07/tests -t src` | 504 run: 499 passed, 5 skipped (opt-in local-artifact tests), 0 failures, 0 errors |
+| `PYTHONPATH=src python -m unittest discover -s src/week_05/tests -t src` | 338 run: 326 passed, 9 skipped (baseline data absent), **3 errors** |
+| `python src/week_04/test_response_validator.py` | **Fails** (`FileNotFoundError`) |
+| `python src/week_04/test_batch_processor.py`; `unittest discover -s src/week_04/matrix_1 -p "test_*.py"`; the optional JSON-config tests | Pass |
+| `python -m flake8 --max-line-length=100 src/week_05 src/week_07` | 1 finding: E501 at `src/week_05/tests/test_reference_loader.py:39` |
+
+**Cause of the errors.** The 3 Week 5 errors (`test_response_validator`: `test_week4_fixture_is_valid`, `test_real_week4_single_case_raw_response_is_valid`, `test_curated_cases`) and the Week 4 validator failure all read fixture files that the 2026-11-29 confidentiality cleanup removed:
+- `src/week_04/case1_raw_response.json`
+- `outputs/week_04/matrix_1/single_case_test.json`
+
+The E501 line was introduced by the same cleanup commit (`cd48d4b`). The code under test is unchanged. These are open maintenance items, not research-result changes.
