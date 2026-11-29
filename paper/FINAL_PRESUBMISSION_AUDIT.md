@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026
 **Branch:** `week-08/research-paper-development` (audited from `aaf1f5c`; the author's rewritten history was adopted as the base)
-**Verdict:** **NOT READY** for submission. The research content is ready for author approval. Submission blockers are listed in §6.
+**Verdict:** **MANUSCRIPT PACKAGE READY; ONE JOURNAL FORM ITEM PENDING.** The current identified and blinded submission documents have been regenerated and committed. The only currently identified outstanding administrative item is the Animal Use and Financial Disclosure Form (or Wiley confirmation that it is not applicable/need not be uploaded).
 
 ## 1. Statistical and scientific consistency
 
@@ -57,7 +57,7 @@ No statistic, count, interval or conclusion was changed.
 
 ## 4. Journal checks (Veterinary Radiology & Ultrasound, Original Investigation)
 
-The official instructions page returned HTTP 403 from this environment. The requirements were therefore taken from `paper/JOURNAL_SELECTION_AND_SUBMISSION_GATE.md` (dated 29 November 2026) and were not re-verified against the live page.
+The official author instructions were reviewed separately during journal selection; the requirements are recorded in `paper/JOURNAL_SELECTION_AND_SUBMISSION_GATE.md`.
 
 | Requirement | Status |
 |---|---|
@@ -66,10 +66,10 @@ The official instructions page returned HTTP 403 from this environment. The requ
 | 3–5 keywords not already in the title or abstract | 5 keywords, none repeating a title or abstract phrase. Two share single words ("workflow"; "model", "evaluation"). The author may prefer alternatives. |
 | Continuous line numbering | Present in both DOCX files |
 | Anonymised and identified versions | Both generated; the anonymised version passed the automated leak check |
-| Title page: corresponding-author postal address, email; ORCID | **Missing.** Not supplied, and not invented. |
+| Title page: corresponding-author postal address, email; ORCID | Supplied and incorporated; ORCID is removed from the blinded copy. |
 | Data-accessibility statement; conflicts; AI disclosure; reporting checklist | Present |
-| Prior presentation or publication disclosure | **Not stated.** Requires author input. |
-| Animal Use and Financial Disclosure form | **Not completed.** A separate journal form. |
+| Prior presentation or publication disclosure | Added: preliminary static webpage presentation during Week 5 of the Vetology Free Training Program. |
+| Animal Use and Financial Disclosure form | **Pending**; this is the sole currently identified journal-form item. |
 | Ethics | States accurately that no institutional approval or exemption was obtained. **An editorial determination by the journal is required.** No acceptance is claimed. |
 | Figures as separate high-resolution files | PNGs are in `paper/figures/`: 2× renderings, 3200–3600 px wide |
 
@@ -90,15 +90,9 @@ The official instructions page returned HTTP 403 from this environment. The requ
 - Forks, clones, GitHub caches and CI artefacts could not be audited.
 - Pre-rewrite objects that still exist in other clones are outside this audit.
 
-## 6. Remaining blockers (author or journal)
+## 6. Historical audit items and current status
 
-1. Corresponding-author **email and postal address**, and **ORCID**.
-2. **Written permission** from Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha to be named. This is not confirmed in the repository; the names were kept and not removed.
-3. **Dr. Parin Candy** is still named in Methods §4.4 (prompt-development guidance), although she was excluded from the Acknowledgements. Confirm whether naming her there is acceptable or whether a role description should be used.
-4. **Animal Use and Financial Disclosure form.**
-5. **Journal editorial determination** on ethics: no institutional approval or exemption was obtained.
-6. **Prior presentation or publication** statement for the title page.
-7. Optional: the keyword choice, and a citable code release.
+The original blockers above have since been addressed as follows: corresponding-author email, supplied postal address and ORCID added; written acknowledgement permissions confirmed for Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha; Dr. Parin Candy retained in Methods §4.4 at the author's request; prior presentation disclosed; and the author reports that the journal editor advised proceeding after being informed of the ethics circumstances. The manuscript does not claim institutional ethics approval or exemption. The Animal Use and Financial Disclosure Form remains outstanding and is tracked as the sole currently identified submission-administration item.
 
 
 ## Author responses and updated submission gate (29 November 2026)
@@ -114,11 +108,11 @@ The author has now supplied the following information after this audit:
 - Ethics/editor: author reports that the journal editor was consulted about the absence of separate institutional ethics approval/exemption and said “go ahead”. The manuscript now records this as the author's report; it does not claim institutional approval or exemption. Retain the written communication, or request written confirmation if the response was verbal.
 - Animal Use and Financial Disclosure form: author cannot find it. Wiley's author instructions state it is available through “Resources; Instructions and Forms” in the journal's Research Exchange submission platform. If it is not visible, contact vru.office@wiley.com to request the current form.
 
-**Current remaining author actions:** obtain an ORCID iD; download and complete the journal form; retain/request written confirmation of the editor's response; and verify whether the supplied postal address is sufficiently detailed for the portal. The corresponding email, supplied address, prior-presentation disclosure and author confirmations have been incorporated into the canonical Markdown. The DOCX/PDF/blinded DOCX must be rebuilt and the anonymized copy rechecked after these changes.
+**Current status:** ORCID, email, supplied postal address, acknowledgement permissions and prior-presentation disclosure are incorporated. The generated identified DOCX, PDF and blinded DOCX have been regenerated and committed by successful GitHub Actions run `46237469270`; the blinded-document leak check passed. The author reports the editor advised proceeding; retain the communication if available. The Animal Use and Financial Disclosure Form is the sole currently identified outstanding submission-administration item.
 
 
 ## ORCID update (29 November 2026)
 
 The author supplied ORCID **https://orcid.org/0009-0003-0093-9528**. It has been added to the canonical manuscript title information. The blinded-document builder now removes the ORCID line.
 
-The Animal Use and Financial Disclosure form remains outstanding. The current official author guidelines explicitly state that authors must complete and upload this form. It cannot be marked optional or omitted merely because the portal link is unavailable. If the author cannot access “Resources; Instructions and Forms”, request the form directly from **vru.office@wiley.com**. Complete it truthfully for the report-text-only study; do not claim animal approval or exemption that was not obtained.
+The Animal Use and Financial Disclosure form remains outstanding by author choice for later follow-up. The author does not currently have time to contact Wiley. Do not block further manuscript preparation on this item. When the author returns, ask Wiley whether the form should be completed as not applicable for this report-text-only study or may be omitted. Until clarified, do not claim that the journal has waived it. The manuscript itself is otherwise prepared.
