@@ -37,7 +37,7 @@ The abstract is unstructured. The manuscript has five revised keywords that do n
 
 ## Information not provided and not to be invented
 
-The author has not provided a corresponding-author email address, postal address or ORCID. These are required or requested by the journal's current submission instructions. They must be added accurately before portal submission.
+The author provided corresponding-author email (suyashgore.23@gmail.com) and postal address (Lower Parel, Mumbai, Maharashtra, India, 400013); these have been added to the canonical manuscript. The author has no ORCID yet; the journal requires an ORCID for each author, so a free ORCID iD must be created and supplied before submission. If the portal requires a street/building-level postal address, the author must provide it.
 
 ## Confidentiality controls
 
@@ -53,6 +53,8 @@ The research branch was rewritten to remove the historical Week 4 case-level pre
 4. Add corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form.
 5. Obtain an editorial determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption. The journal's published ethics policy expects committee approval where such a committee exists; no approval is claimed.
 6. Audit all other public branches and accessible forks for prohibited Vetology data-derived artifacts. The history rewrite applies only to the research branch.
+7. Complete the Animal Use and Financial Disclosure form. Wiley directs authors to the “Resources; Instructions and Forms” link in the journal's Research Exchange submission platform; if it is not visible, request the current form from vru.office@wiley.com.
+8. Add the prior-presentation disclosure: a preliminary version was presented as a static webpage during Week 5 of the Vetology Free Training Program. This has been added to the canonical manuscript.
 
 ## Final audit update (29 November 2026)
 
@@ -69,3 +71,14 @@ See `FINAL_PRESUBMISSION_AUDIT.md`.
 **Research content and author declarations:** updated.  
 **Submission documents:** generated build in progress; not yet visually certified.  
 **Formal portal submission readiness:** not certified until the journal's ethics determination and author metadata/forms are resolved.
+
+
+## Author responses (29 November 2026)
+
+- Corresponding email and postal address received and added to manuscript.
+- ORCID is not available yet; required by journal, still outstanding.
+- Written permission confirmed by author for Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha.
+- Dr. Parin Candy is to remain named in Methods §4.4, as requested by the author.
+- Author cannot find the Animal Use and Financial Disclosure form; instructions are to retrieve it from Research Exchange → Resources; Instructions and Forms, or request it from vru.office@wiley.com.
+- Prior presentation disclosure added: static webpage presentation during Week 5 of Vetology Free Training Program.
+- Author reports journal editor said “go ahead” after ethics situation was explained. Keep written communication or request written confirmation if verbal. This is not institutional ethics approval/exemption.
