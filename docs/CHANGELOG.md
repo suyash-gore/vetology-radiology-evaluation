@@ -394,3 +394,26 @@ Owner-approved corrections (D-065, D-066). The supplied originals are kept byte-
 - Prompt digests, run manifests and the Crossref metadata for all 11 references are consistent.
 - The DOCX tables equal the Markdown tables.
 - No numbers were changed.
+
+## Week 8 — Final pre-submission audit (2026-11-29)
+
+### Fixed
+- Anonymised manuscript leaks:
+  - the author's GitHub handle, co-reviewer names and Dr. Parin Candy appeared in the text;
+  - the provider name appeared in the figure images.
+
+  `paper/tools/build_blinded.py` now withholds these, uses anonymised figure renderings (`figure_N_blinded.png`) and fails the build if any identifier remains.
+
+### Changed
+- Manuscript:
+  - removed the internal status line;
+  - replaced the keyword "retrospective study", which repeats a title word, with "artificial intelligence";
+  - added a reporting-guideline declaration (FLAIR consulted only; no compliance claimed).
+- Rebuilt the DOCX, the PDF (27 pages) and the anonymised DOCX.
+
+### Verified
+- Tests pass (9).
+- Statistics reproduce identically.
+- 150 manuscript-vs-JSON checks and 136 independent recomputations found 0 mismatches.
+- The confidentiality scan of the tracked tree and the path history found no confidential material.
+- Details: `paper/FINAL_PRESUBMISSION_AUDIT.md`.

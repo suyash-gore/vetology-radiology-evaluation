@@ -36,6 +36,18 @@ The current Veterinary Radiology & Ultrasound author instructions require a dean
 5. Obtain the journal editor's determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption; the published author instructions state that studies are expected to have ethics committee approval where such a committee exists.
 6. Audit the repository's current tracked tree and Git history for prohibited Vetology input files and confidential content. A current-file check alone cannot establish that prior commits contain no restricted material.
 
+## Final pre-submission audit (29 November 2026) — items still required
+
+See `FINAL_PRESUBMISSION_AUDIT.md`. Outstanding:
+- corresponding-author email, postal address and ORCID;
+- written permission from each named acknowledgement contributor;
+- whether Dr. Parin Candy may still be named in Methods §4.4, given that she is excluded from the Acknowledgements;
+- the Animal Use and Financial Disclosure form;
+- a prior presentation or publication statement;
+- the journal's editorial determination on ethics.
+
+The anonymised DOCX leaks found in the audit were fixed, and the build now fails on any leak.
+
 ## Status
 
 **Author clarifications: complete. Research content and declarations: updated.**  

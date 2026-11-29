@@ -54,6 +54,16 @@ The research branch was rewritten to remove the historical Week 4 case-level pre
 5. Obtain an editorial determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption. The journal's published ethics policy expects committee approval where such a committee exists; no approval is claimed.
 6. Audit all other public branches and accessible forks for prohibited Vetology data-derived artifacts. The history rewrite applies only to the research branch.
 
+## Final audit update (29 November 2026)
+
+- Documents were rebuilt and visually checked.
+- Anonymisation leaks were fixed: the GitHub handle, the co-reviewer names, Dr. Parin Candy and the provider name in the figures. An automated leak check was added.
+- A reporting-guideline declaration was added, and the keyword "retrospective study" was replaced.
+- Statistics were reproduced: 150 + 136 checks, with 0 mismatches.
+- Gates 1–3 are complete locally. Gates 4–6 remain open, together with written acknowledgement permissions and the prior-presentation statement.
+
+See `FINAL_PRESUBMISSION_AUDIT.md`.
+
 ## Status
 
 **Research content and author declarations:** updated.  

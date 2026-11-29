@@ -1,5 +1,7 @@
 # Manuscript workspace
 
+**Latest audit:** `FINAL_PRESUBMISSION_AUDIT.md` (29 November 2026). Verdict: **NOT READY for submission**. The research content is ready for author approval, but the author and journal blockers listed there remain.
+
 **Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown is updated; generated DOCX/PDF must be rebuilt after every source change.
 
 The manuscript is a report-text classification pilot, not an image-interpretation or clinical validation study. It transparently states that no separate institutional ethics approval/exemption was obtained and distinguishes this from Vetology programme data-use/publication permission. Journal submission remains conditional on the journal's ethics determination and required forms.

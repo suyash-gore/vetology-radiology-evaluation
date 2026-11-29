@@ -1,7 +1,5 @@
 # Structured Multi-Condition Classification of Veterinary Radiology Report Text with General-Purpose Large Language Models: A Retrospective Comparison Across Three Datasets and Two Reference-Label Workflows
 
-**Status:** research manuscript content finalised for journal-format production. Author declarations below reflect the author's confirmations. Journal-specific administrative review and final DOCX/PDF production checks remain separate from content completion.
-
 **Author:** Suyash Kishor Gore
 
 **Affiliation:** Independent researcher (no institutional affiliation).
@@ -18,7 +16,7 @@
 
 General-purpose large language models (LLMs) may help structure clinical text, but their performance on veterinary radiology reports is not well characterised. This retrospective pilot evaluated binary multi-condition classification of written veterinary radiology reports and examined dependence on reference-label workflow. GPT-4.1 mini classified 100 reports in each of three task cohorts: Canine Thorax (20 conditions), Feline Thorax (21) and Canine Abdomen (10). Models received only the Findings, Conclusions and Recommendations text; no images were analysed. Predictions were evaluated against original Vetology radiologist-created labels (Matrix 1) and a three-reviewer majority-vote research reference (Matrix 2). Reviewers were blinded to model outputs but could see Matrix 1 labels. Gemini was evaluated on Canine Thorax only. Specificity was at least 96.0% in all ten evaluations. With shared predictions, sensitivity was 5.43% versus 49.57% for Feline Thorax and 12.14% versus 65.43% for Canine Abdomen (Matrix 1 versus Matrix 2). Canine Thorax sensitivity was 12.01% versus 79.75% in separate batches; complementary common-batch rescoring yielded 12.01% versus 79.11%. Reference positive agreement was 12–24% (κ 0.03–0.13). Measured performance depended strongly on the reference-label workflow. Neither reference is established as clinical ground truth, and no clinical validity is implied.
 
-**Keywords:** information extraction; annotation workflow; diagnostic imaging informatics; retrospective study; model evaluation
+**Keywords:** information extraction; annotation workflow; diagnostic imaging informatics; artificial intelligence; model evaluation
 
 ---
 
@@ -439,6 +437,8 @@ General-purpose LLMs classified veterinary radiology report text, not images, wi
 **Competing interests.** The author declares no employment, consulting engagement, financial interest or formal organisational affiliation with Vetology or BetterLogic. The author participated in the Vetology Free Training Program, through which Vetology supplied the research material and publication permission and provided the one-week Claude Code guest pass described above. These programme-related relationships are disclosed for transparency.
 
 **Use of AI tools.** ChatGPT was used during prompt development and to assist with manuscript drafting and editing. NotebookLM was used to organise and synthesise domain-reference material during Canine Thorax prompt development. Claude Code was used to rebuild the Week 4 application during Week 5 and assisted with software development, analysis-code work, statistical verification, document generation and manuscript editing. OpenAI GPT-4.1 mini and Google Gemini were the evaluated models and were used only to classify the report text under the documented prompts. The author reviewed the analyses and manuscript, takes responsibility for the reported work and conclusions, and did not treat AI tools as authors.
+
+**Reporting guideline.** The FLAIR reporting guideline for large language model studies in radiology was consulted as voluntary guidance only. Its checklist appendix could not be retrieved, and no checklist compliance is claimed.
 
 ## Acknowledgements
 
