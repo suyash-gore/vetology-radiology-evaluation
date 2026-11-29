@@ -1,15 +1,36 @@
-
-# Excel workbook processing
+# Excel workbook input/output
 openpyxl==3.1.5
 
-# OpenAI integration through LangChain
+# LangChain integration with OpenAI
 langchain-openai==1.7.2
 
-# Google Gemini integration through LangChain
+# Imported directly by Week 5 (src/week_05/llm_client.py: chat message types).
+# Previously installed only as a dependency of langchain-openai (requires >=1.6.10,<2).
+langchain-core==1.7.7
+
+# Imported directly by the Week 5 offline tests (src/week_05/tests/test_batch_runner.py)
+# to build realistic OpenAI API exceptions without any network request.
+# openai: within langchain-openai's range (>=2.45.0,<4). openai 3.x itself uses the
+# separate "httpx2" package internally; "httpx" is required by langchain-core (>=0.23.0)
+# and the Week 2 Google integration (>=0.28.1,<1).
+openai==3.49.0
+httpx==0.28.1
+
+# Load local environment variables from the repository-root .env file
+python-dotenv==1.2.4
+
+# Code quality / linting
+flake8==7.4.1
+
+# Google Gemini integration: used by the Week 7 application (src/week_07/llm_client.py)
+# and by the retained Week 2 Gemini demonstration.
 langchain-google-genai==4.4.2
 
-# Hugging Face integration through LangChain
-langchain-huggingface==1.2.3
+# Imported directly by Week 7 (src/week_07/error_policy.py and its offline tests:
+# google.genai.errors). Locally tested version; within langchain-google-genai 4.4.2's
+# range (>=2.20.0,<3). Its httpx requirement (>=0.28.1,<1) is met by the httpx pin above.
+google-genai==2.31.0
 
-# Python code quality and linting
-flake8==7.4.1
+# Week 2 demonstration integration retained in the project.
+# Keep this only while the corresponding demo script is part of the repository.
+langchain-huggingface==1.2.3
