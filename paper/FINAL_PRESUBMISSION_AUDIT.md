@@ -99,3 +99,19 @@ The official instructions page returned HTTP 403 from this environment. The requ
 5. **Journal editorial determination** on ethics: no institutional approval or exemption was obtained.
 6. **Prior presentation or publication** statement for the title page.
 7. Optional: the keyword choice, and a citable code release.
+
+
+## Author responses and updated submission gate (29 November 2026)
+
+The author has now supplied the following information after this audit:
+
+- Corresponding email: **suyashgore.23@gmail.com**.
+- Postal address: **Lower Parel, Mumbai, Maharashtra, India, 400013**.
+- ORCID: **not available**. The journal instructions require an ORCID for every author; this remains an author action.
+- Written permission to be named in Acknowledgements: author confirms **yes** for Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha.
+- Dr. Parin Candy: author explicitly requests that her attribution remain in Methods §4.4. She is not added to Acknowledgements.
+- Prior presentation: author reports that a preliminary version was presented as a static webpage during Week 5 of the Vetology Free Training Program. This disclosure has been added to the manuscript title information.
+- Ethics/editor: author reports that the journal editor was consulted about the absence of separate institutional ethics approval/exemption and said “go ahead”. The manuscript now records this as the author's report; it does not claim institutional approval or exemption. Retain the written communication, or request written confirmation if the response was verbal.
+- Animal Use and Financial Disclosure form: author cannot find it. Wiley's author instructions state it is available through “Resources; Instructions and Forms” in the journal's Research Exchange submission platform. If it is not visible, contact vru.office@wiley.com to request the current form.
+
+**Current remaining author actions:** obtain an ORCID iD; download and complete the journal form; retain/request written confirmation of the editor's response; and verify whether the supplied postal address is sufficiently detailed for the portal. The corresponding email, supplied address, prior-presentation disclosure and author confirmations have been incorporated into the canonical Markdown. The DOCX/PDF/blinded DOCX must be rebuilt and the anonymized copy rechecked after these changes.
