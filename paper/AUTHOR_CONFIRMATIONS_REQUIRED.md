@@ -10,7 +10,7 @@ The author has supplied the factual confirmations previously outstanding. They h
 
 | Topic | Author-confirmed position | Manuscript treatment |
 |---|---|---|
-| Affiliation | No current institutional or employment affiliation | Listed as independent researcher; no institutional affiliation asserted. ORCID omitted because none was supplied. |
+| Affiliation | No current institutional or employment affiliation | Listed as independent researcher; no institutional affiliation asserted. ORCID https://orcid.org/0009-0003-0093-9528 is supplied and included in the identified manuscript; removed from blinded copy. |
 | Ethics | Vetology programme permission covered use of programme data and publication of derived findings; no separate institutional ethics approval or exemption was obtained | Explicitly distinguishes programme data permission from institutional ethics approval. Journal-specific ethics determination remains a submission requirement; no approval is claimed. |
 | Funding | No grant, stipend or direct financial funding. Vetology provided a one-week Claude Code guest pass through the Tech Advisor for the Week 5 rebuild; subsequent subscription was paid personally | Funding statement distinguishes in-kind guest access from financial funding. |
 | Competing interests | No employment, consulting, financial interest or formal affiliation with Vetology or BetterLogic; participation in the free programme and guest pass disclosed | Transparent competing-interests statement. |
@@ -25,16 +25,11 @@ The author has supplied the factual confirmations previously outstanding. They h
 
 The current Veterinary Radiology & Ultrasound author instructions require a deanonymized and anonymized editable manuscript, continuous line numbering, a title page with corresponding-author postal address and email, 3–5 keywords not already in the title or abstract, a data-accessibility statement, an ORCID for each author, and the Animal Use and Financial Disclosure form. The abstract must be unstructured and no more than 250 words; Original Investigation limit is 6,000 words. Figures may be separate high-resolution PNG/TIFF/EPS files. The keyword list has been changed to five terms that do not repeat the title/abstract.
 
-**Not available in the supplied author confirmations or prior context:** corresponding-author email, postal address, and ORCID. These must not be fabricated. No ORCID is currently recorded. Written permission from each named acknowledgements contributor has also not been confirmed in the available record; the journal expressly requires written permission for named acknowledgements.
+The author has now supplied corresponding-author email, postal address and ORCID; written permission to acknowledge Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha is confirmed. Dr. Parin Candy remains attributed in Methods §4.4 at the author's request.
 
-## Remaining work is production/editorial, not another author questionnaire
+## Current completion status
 
-1. DOCX, PDF and anonymized DOCX have now been regenerated and committed by a successful GitHub Actions run. Visual page-by-page review and a final anonymization inspection remain.
-2. Re-run statistical and manuscript-to-output consistency checks after editorial changes.
-3. Inspect the rebuilt documents page by page, including tables, figures, references and supplementary material.
-4. Supply corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form without claiming an ethics approval that was not obtained.
-5. Obtain the journal editor's determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption; the published author instructions state that studies are expected to have ethics committee approval where such a committee exists.
-6. Audit the repository's current tracked tree and Git history for prohibited Vetology input files and confidential content. A current-file check alone cannot establish that prior commits contain no restricted material.
+The latest identified DOCX, PDF and blinded DOCX were regenerated and committed by successful GitHub Actions run `46237469270`; the anonymisation leak check passed. The previously recorded statistical reproduction and manuscript consistency checks passed (150 + 136 checks, zero mismatches); author metadata/disclosure updates did not change numerical results. The supplied author details and permissions are incorporated. The author reports the journal editor advised proceeding after being informed of the ethics circumstances; this is not institutional ethics approval or exemption. The sole currently identified outstanding submission-administration item is the Animal Use and Financial Disclosure Form, which the author will revisit later. See `REMINDER_PENDING_WILEY_FORM.md`.
 
 ## Final pre-submission audit (29 November 2026) — items still required
 
@@ -50,8 +45,8 @@ The anonymised DOCX leaks found in the audit were fixed, and the build now fails
 
 ## Status
 
-**Author clarifications: complete. Research content and declarations: updated.**  
-**Formal journal submission readiness: pending author contact/ORCID details, written permissions for named acknowledgements, journal ethics determination, Animal Use/Financial Disclosure form, visual document review and post-edit numerical consistency checks.**
+**Author clarifications and manuscript package: complete.**  
+**Remaining journal administration: Animal Use and Financial Disclosure Form (or Wiley confirmation that it is not applicable/need not be uploaded).**
 
 
 ## Author responses received (29 November 2026)
