@@ -1,0 +1,63 @@
+name: Build journal manuscript
+
+on:
+  push:
+    branches:
+      - week-08/research-paper-development
+    paths:
+      - "paper/Research_Paper_Final_Candidate_v1.0.md"
+      - "paper/tools/build_docx.py"
+      - "paper/figures/**"
+      - ".github/workflows/build-manuscript.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: week-08/research-paper-development
+          fetch-depth: 0
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc libreoffice-writer poppler-utils
+          python -m pip install --upgrade pip python-docx
+      - name: Validate canonical manuscript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("paper/Research_Paper_Final_Candidate_v1.0.md")
+          s = p.read_text(encoding="utf-8")
+          assert "[Author to confirm" not in s
+          assert "Ethics approval was obtained" not in s
+          assert "No radiographic images" in s
+          print("Markdown validation passed:", len(s.split()), "words")
+          PY
+      - name: Build editable DOCX and review PDF
+        run: |
+          python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --pdf
+      - name: Verify generated files
+        run: |
+          test -s paper/Research_Paper_Final_Candidate_v1.0.docx
+          test -s paper/Research_Paper_Final_Candidate_v1.0.pdf
+          pdfinfo paper/Research_Paper_Final_Candidate_v1.0.pdf | tee /tmp/pdfinfo.txt
+          pdftotext -layout paper/Research_Paper_Final_Candidate_v1.0.pdf /tmp/manuscript.txt
+          grep -q "No separate institutional ethics committee approval" /tmp/manuscript.txt
+          grep -q "Use of AI tools" /tmp/manuscript.txt
+          grep -q "Supplementary Table S1" /tmp/manuscript.txt
+          ! grep -q "\[Author to confirm" /tmp/manuscript.txt
+      - name: Commit generated submission documents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/Research_Paper_Final_Candidate_v1.0.docx paper/Research_Paper_Final_Candidate_v1.0.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Build updated manuscript DOCX and review PDF"
+            git push origin HEAD:week-08/research-paper-development
+          fi
