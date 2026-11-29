@@ -52,3 +52,27 @@ The anonymised DOCX leaks found in the audit were fixed, and the build now fails
 
 **Author clarifications: complete. Research content and declarations: updated.**  
 **Formal journal submission readiness: pending author contact/ORCID details, written permissions for named acknowledgements, journal ethics determination, Animal Use/Financial Disclosure form, visual document review and post-edit numerical consistency checks.**
+
+
+## Author responses received (29 November 2026)
+
+| Item | Author response | Action/status |
+|---|---|---|
+| Corresponding author email | suyashgore.23@gmail.com | Added to canonical manuscript title information. |
+| Postal address | Lower Parel, Mumbai, Maharashtra, India, 400013 | Added as supplied. If the submission portal requires a street/building-level address, author must provide it. |
+| ORCID | Not available (author answered NA) | Still outstanding. The journal instructions require an ORCID for each author; author should create a free ORCID iD at https://orcid.org and add it before submission. |
+| Zach Tungate acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
+| Akshay Rathod acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
+| Atharva Rajadhyaksha acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
+| Dr. Parin Candy in Methods §4.4 | Author explicitly says keep | Retain the Methods attribution; she is not added to Acknowledgements. |
+| Animal Use and Financial Disclosure form | Author cannot locate it | Outstanding. Wiley says it is available from the “Resources; Instructions and Forms” link in the Veterinary Radiology & Ultrasound Research Exchange submission platform. |
+| Prior presentation | Author reports a static webpage presentation during Week 5 of the Vetology Free Training Program | Added to title-page disclosure. The webpage need not be attached unless the journal asks for it. |
+| Ethics/editor | Author reports the journal editor said “go ahead” after being consulted | Recorded as the author's report. This is not institutional ethics approval or exemption. Retain any email/message from the editor; request written confirmation if the response was verbal. |
+
+## Remaining author actions
+
+1. Create an ORCID iD (free) and provide the 16-digit identifier.
+2. Locate/download and complete the Animal Use and Financial Disclosure form in the journal's Research Exchange portal under “Resources; Instructions and Forms”. If it is not visible, email the journal office at vru.office@wiley.com and request the current form.
+3. Keep the editor's “go ahead” email/message as documentation. If the response was verbal, ask the editor to confirm in writing that the manuscript may be submitted with the disclosed absence of separate institutional ethics approval/exemption.
+4. Confirm the postal address is sufficient for correspondence; add street/building details if the portal requires them.
+5. Confirm the Week 5 webpage presentation description is accurate. No separate file is required at this stage.
