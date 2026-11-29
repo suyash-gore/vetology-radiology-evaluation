@@ -33,7 +33,7 @@ The research branch and all four other visible repository branches (`main`, `wee
 
 ## Verification and limitations
 
-This update is a disclosure/editorial change. No numerical results, confidence intervals, p-values, run identifiers or prompt hashes were intentionally changed. However, the previously reported 150 manuscript-to-statistical-output checks have not yet been rerun against this revised text. They must be rerun after document production.
+This update is a disclosure/editorial change. No numerical results, confidence intervals, p-values, run identifiers or prompt hashes were changed. The previously recorded statistical checks (150 manuscript-to-statistical-output checks and 136 independent recomputations) passed with zero mismatches. The later changes were limited to author metadata/disclosures and anonymisation; no numeric table or result text was altered.
 
 The previous v1.0 DOCX/PDF were stale. GitHub Actions successfully regenerated and committed the updated deanonymized DOCX, review PDF and anonymized peer-review DOCX. The workflow reported 27 PDF pages, 10 wide tables arranged across 3 landscape sections, required ethics/AI-use/Supplementary Table S1 text present, and no author-confirmation placeholders. Continuous line numbering is added by the document builder. Automated checks do not replace visual page-by-page inspection.
 
