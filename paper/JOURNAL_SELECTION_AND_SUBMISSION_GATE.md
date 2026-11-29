@@ -6,49 +6,56 @@
 
 ## Working target
 
-**Veterinary Radiology & Ultrasound — Original Investigation** remains the working target because the subject concerns veterinary diagnostic radiology report text. This is a target recommendation, not evidence of acceptance or guaranteed scope fit.
+**Veterinary Radiology & Ultrasound — Original Investigation** remains the working target. The current official author instructions are available at https://onlinelibrary.wiley.com/page/journal/17408261/homepage/ForAuthors.html and the Original Investigation section at https://onlinelibrary.wiley.com/page/journal/17408261/homepage/originalinvestigations.htm.
 
-The previously reviewed journal guidance indicated:
-- Original Investigation: up to 6,000 words.
-- Abstract: no more than 250 words, unstructured.
-- AI tools used to develop manuscript content must be transparently described and cannot be authors.
-- The journal requires its Statement of Animal Use and Financial Disclosure Form.
+Current author instructions state:
+- Original Investigation word limit: 6,000 words.
+- Unstructured abstract: no more than 250 words.
+- Double-anonymized peer review: both anonymized and deanonymized editable manuscript versions required.
+- Continuous line numbering throughout the main document.
+- Title page: full author name, institutional affiliation where work was conducted (or accurate no-affiliation disclosure), corresponding-author address and email, 3–5 keywords not in the title or abstract, conflict statement, prior presentation/publication disclosure, reporting checklist disclosure, abbreviations if needed, and data accessibility statement.
+- ORCID ID for all co-authors.
+- Animal Use and Financial Disclosure form.
+- Figures uploaded separately as high-resolution PNG, TIFF or EPS; supporting information as separate files.
+- Acknowledged contributors must have given written permission.
+- AI-generated content tools used to develop manuscript content must be described transparently in Methods or Acknowledgements; AI tools cannot be authors.
+- Ethics policies expect details of relevant ethics committee approval and the journal's Animal Use form.
 
-The abstract has been converted to an unstructured paragraph. The manuscript declarations now transparently state that no separate institutional ethics approval or exemption was obtained, and distinguish this from Vetology's programme data-use/publication permission. The journal's current forms and editorial requirements must be checked at submission; do not imply institutional approval exists.
+The abstract is unstructured. The manuscript has five revised keywords that do not repeat words in the title or abstract. The document build pipeline now adds continuous line numbering and creates an anonymized Word copy. Figure PNGs are maintained separately in paper/figures.
 
-Official author instructions: https://onlinelibrary.wiley.com/page/journal/17408261/homepage/forauthors.html
+## Author-confirmed facts incorporated
 
-## Author-confirmed facts now incorporated
-
-- Independent researcher; no current institutional or employment affiliation.
+- Independent researcher; no current institutional affiliation.
 - No financial grant, stipend or research funding.
 - Vetology provided a one-week Claude Code guest pass through the programme Tech Advisor for the Week 5 rebuild; subsequent Claude subscription costs were personally funded.
-- No employment, consulting, financial interest or formal organisational affiliation with Vetology or BetterLogic; participation in the free programme and the guest pass are disclosed.
+- No employment, consulting, financial interest or formal organisational affiliation with Vetology or BetterLogic; programme participation and guest pass are disclosed.
 - ChatGPT, NotebookLM and Claude Code are transparently disclosed with their respective roles.
 - Acknowledgements include Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha; Dr. Parin Candy is excluded.
 - Vetology permission covers research use and publication of findings, prompts, methodology and supplementary research material, subject to strict exclusion of confidential input data and report text.
-- Both Canine Thorax separate-batch results and common-batch rescoring are retained and explained. Neither is silently discarded or substituted for the other.
+- Both Canine Thorax separate-batch results and common-batch rescoring are retained and explained.
+- No separate institutional ethics approval or exemption was obtained. This is stated explicitly; Vetology programme permission is not presented as ethics approval.
 
-## Data confidentiality rule
+## Information not provided and not to be invented
 
-The supplied Vetology Free Training Program page explicitly says:
-- Vetology data is supplied as attachments and must not be uploaded to GitHub.
-- Participants must protect data confidentiality at all times.
-- No patient or clinic identifiers may appear in the paper.
-- No Vetology data files may appear in the repository.
+The author has not provided a corresponding-author email address, postal address or ORCID. These are required or requested by the journal's current submission instructions. They must be added accurately before portal submission.
 
-The author has clarified that the restriction also excludes raw inputs, encoded inputs, manual-scoring/reference input files, any other source-input format, case-level records and report text from the paper, supplementary files and public repository. The manuscript reports only aggregate, non-identifying results. Prompts, methodology and non-confidential supplementary research materials may be published with Vetology's permission.
+## Confidentiality controls
+
+The programme terms supplied by the author prohibit uploading Vetology data to GitHub, prohibit publication of data files and patient/clinic identifiers, and require confidentiality. The author clarified that the prohibition covers raw inputs, encoded inputs, manual-scoring/reference input files, all source-input formats, case-level records and report text. Only aggregate non-identifying findings, approved prompts, methodology and non-confidential supplementary material may be published.
+
+The research branch was rewritten to remove the historical Week 4 case-level prediction JSON from the reachable history of this branch. The current branch tree has the case-level file removed and source workbook names/hashes removed from Week 7 manifests. Other repository branches and forks/caches have not been rewritten or exhaustively audited.
 
 ## Remaining submission gates
 
-1. Rebuild final DOCX and PDF from the updated Markdown and inspect every page.
-2. Re-run numerical reproduction and all manuscript-to-output checks after editorial changes.
-3. Audit current tracked files and Git history for prohibited source data and confidential case-level material. A clean working tree alone does not prove prior commits are clean.
-4. Complete the journal's current Statement of Animal Use and Financial Disclosure Form.
-5. Obtain the journal's editorial determination on whether the report-text-only retrospective study requires any additional ethics documentation, given that no separate institutional approval/exemption was obtained.
-6. Check current formatting, reference, figure and supplementary-file requirements immediately before submission.
+1. Confirm the GitHub Actions build succeeds and commits the current deanonymized DOCX, PDF and anonymized DOCX.
+2. Visually inspect the generated PDF and DOCX, including page breaks, table layouts, figures, continuous line numbering and anonymization.
+3. Re-run numerical reproduction and manuscript-to-output checks after editorial changes.
+4. Add corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form.
+5. Obtain an editorial determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption. The journal's published ethics policy expects committee approval where such a committee exists; no approval is claimed.
+6. Audit all other public branches and accessible forks for prohibited Vetology data-derived artifacts. The history rewrite applies only to the research branch.
 
 ## Status
 
-**Manuscript content and author declarations: updated.**  
-**Submission package: not yet certified submission-ready.** The remaining gates are document production, verification, repository confidentiality audit and journal-specific forms/ethics determination.
+**Research content and author declarations:** updated.  
+**Submission documents:** generated build in progress; not yet visually certified.  
+**Formal portal submission readiness:** not certified until the journal's ethics determination and author metadata/forms are resolved.
