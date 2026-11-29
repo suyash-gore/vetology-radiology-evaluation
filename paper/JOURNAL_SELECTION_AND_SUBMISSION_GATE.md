@@ -37,7 +37,7 @@ The abstract is unstructured. The manuscript has five revised keywords that do n
 
 ## Information not provided and not to be invented
 
-The author provided corresponding-author email (suyashgore.23@gmail.com) and postal address (Lower Parel, Mumbai, Maharashtra, India, 400013); these have been added to the canonical manuscript. The author has no ORCID yet; the journal requires an ORCID for each author, so a free ORCID iD must be created and supplied before submission. If the portal requires a street/building-level postal address, the author must provide it.
+The author provided corresponding-author email (suyashgore.23@gmail.com) and postal address (Lower Parel, Mumbai, Maharashtra, India, 400013); these have been added to the canonical manuscript. The author supplied ORCID https://orcid.org/0009-0003-0093-9528; it has been added to the canonical manuscript and is withheld from the blinded copy. If the portal requires a street/building-level postal address, the author must provide it.
 
 ## Confidentiality controls
 
@@ -82,3 +82,9 @@ See `FINAL_PRESUBMISSION_AUDIT.md`.
 - Author cannot find the Animal Use and Financial Disclosure form; instructions are to retrieve it from Research Exchange → Resources; Instructions and Forms, or request it from vru.office@wiley.com.
 - Prior presentation disclosure added: static webpage presentation during Week 5 of Vetology Free Training Program.
 - Author reports journal editor said “go ahead” after ethics situation was explained. Keep written communication or request written confirmation if verbal. This is not institutional ethics approval/exemption.
+
+
+## ORCID and form update (29 November 2026)
+
+- ORCID received: https://orcid.org/0009-0003-0093-9528. Added to the canonical title information; anonymisation tooling removes it from the blinded DOCX.
+- The Animal Use and Financial Disclosure form cannot be waived on the basis of the author being unable to locate it. The live official author guidelines explicitly say authors must complete and upload the form. The form is available through “Resources; Instructions and Forms” in the submission portal. If the link is inaccessible, request the current file from vru.office@wiley.com. The author may then complete the declarations accurately for this report-text-only study; no animal approval should be invented.
