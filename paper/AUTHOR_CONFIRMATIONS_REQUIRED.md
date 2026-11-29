@@ -60,7 +60,7 @@ The anonymised DOCX leaks found in the audit were fixed, and the build now fails
 |---|---|---|
 | Corresponding author email | suyashgore.23@gmail.com | Added to canonical manuscript title information. |
 | Postal address | Lower Parel, Mumbai, Maharashtra, India, 400013 | Added as supplied. If the submission portal requires a street/building-level address, author must provide it. |
-| ORCID | Not available (author answered NA) | Still outstanding. The journal instructions require an ORCID for each author; author should create a free ORCID iD at https://orcid.org and add it before submission. |
+| ORCID | https://orcid.org/0009-0003-0093-9528 | Added to the canonical manuscript; excluded from the blinded copy. |
 | Zach Tungate acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
 | Akshay Rathod acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
 | Atharva Rajadhyaksha acknowledgement | Written permission confirmed by author | Confirmed. Retain name. |
