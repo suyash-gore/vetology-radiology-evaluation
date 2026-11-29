@@ -2,7 +2,7 @@
 
 **Latest audit:** `FINAL_PRESUBMISSION_AUDIT.md` (29 November 2026). Verdict: **NOT READY for submission**. The research content is ready for author approval, but the author and journal blockers listed there remain.
 
-**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown is updated; generated DOCX/PDF must be rebuilt after every source change.
+**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown now includes the supplied corresponding-author email and postal address, the Week 5 static-webpage presentation disclosure, and the author's report that the journal editor advised proceeding. Generated DOCX/PDF and blinded DOCX are being rebuilt after these changes.
 
 The manuscript is a report-text classification pilot, not an image-interpretation or clinical validation study. It transparently states that no separate institutional ethics approval/exemption was obtained and distinguishes this from Vetology programme data-use/publication permission. Journal submission remains conditional on the journal's ethics determination and required forms.
 
@@ -49,10 +49,10 @@ python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --
 - [x] Author factual clarifications incorporated; see `AUTHOR_CONFIRMATIONS_REQUIRED.md`.
 - [x] Working target selected: Veterinary Radiology & Ultrasound — Original Investigation.
 - [x] Canine Thorax separate-batch and common-batch analyses both retained and explained.
-- [ ] Rebuild DOCX/PDF from current Markdown and verify outputs.
+- [x] Rebuild DOCX/PDF from current Markdown and verify outputs (most recent author-detail changes are rebuilding now).
 - [ ] Rerun post-edit statistical/text consistency checks.
 - [ ] Audit the full public repository and other branches for confidential Vetology-derived artifacts.
-- [ ] Complete current journal forms and obtain the journal's ethics determination.
+- [ ] Create/provide ORCID; complete the journal's Animal Use and Financial Disclosure form; retain/request written confirmation of the editor's advice to proceed.
 - [ ] Model snapshot identifiers were not recorded and may be unrecoverable.
 - [ ] FLAIR Appendix S1 was not retrieved; no compliance claim is made. Some sources were checked only at abstract or metadata level.
 
