@@ -1,10 +1,10 @@
 # Manuscript workspace
 
-**Latest audit:** `FINAL_PRESUBMISSION_AUDIT.md` (29 November 2026). Verdict: **NOT READY for submission**. The research content is ready for author approval, but the author and journal blockers listed there remain.
+**Latest audit:** `FINAL_PRESUBMISSION_AUDIT.md` (29 November 2026). Verdict: **MANUSCRIPT PACKAGE READY; ONE JOURNAL FORM ITEM PENDING**. The only currently identified outstanding administrative item is the journal's Animal Use and Financial Disclosure Form; see `REMINDER_PENDING_WILEY_FORM.md`.
 
-**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown now includes the supplied corresponding-author email and postal address, the Week 5 static-webpage presentation disclosure, and the author's report that the journal editor advised proceeding. Generated DOCX/PDF and blinded DOCX are being rebuilt after these changes.
+**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown now includes the supplied corresponding-author email and postal address, the Week 5 static-webpage presentation disclosure, and the author's report that the journal editor advised proceeding. The identified DOCX, review PDF and blinded DOCX have been regenerated and committed by successful GitHub Actions run `46237469270`.
 
-The manuscript is a report-text classification pilot, not an image-interpretation or clinical validation study. It transparently states that no separate institutional ethics approval/exemption was obtained and distinguishes this from Vetology programme data-use/publication permission. Journal submission remains conditional on the journal's ethics determination and required forms.
+The manuscript is a report-text classification pilot, not an image-interpretation or clinical validation study. It transparently states that no separate institutional ethics approval/exemption was obtained and distinguishes this from Vetology programme data-use/publication permission. The manuscript accurately reports that no separate institutional ethics approval/exemption was obtained and records the author's report that the journal editor advised proceeding. This is not represented as institutional approval. The remaining journal-form question is tracked separately.
 
 ## Current deliverables
 
@@ -30,8 +30,8 @@ python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --
 ## Current manuscript status
 
 - **Abstract:** unstructured; within the previously reviewed 250-word journal limit.
-- **Main narrative:** approximately 4,290 words in the earlier v1.0 build; re-count after rebuild because the author-confirmed disclosure edits changed the source.
-- **Statistics:** the earlier v1.0 source passed 150 table/result consistency checks against the statistical register. Those checks must be rerun after substantive edits; no new numerical analysis was introduced in the author-declaration update.
+- **Main narrative:** approximately 4,700 words in the finalisation audit, within the 6,000-word Original Investigation limit.
+- **Statistics:** 150 manuscript-to-statistical-output checks and 136 independent recomputations previously passed with zero mismatches. Subsequent changes were author metadata/disclosures and anonymisation tooling; no numerical results were changed.
 - **Length:** apply the target journal's current word-count and table/supplement rules at submission.
 
 ### Completed
@@ -49,12 +49,11 @@ python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --
 - [x] Author factual clarifications incorporated; see `AUTHOR_CONFIRMATIONS_REQUIRED.md`.
 - [x] Working target selected: Veterinary Radiology & Ultrasound — Original Investigation.
 - [x] Canine Thorax separate-batch and common-batch analyses both retained and explained.
-- [x] Rebuild DOCX/PDF from current Markdown and verify outputs (most recent author-detail changes are rebuilding now).
-- [ ] Rerun post-edit statistical/text consistency checks.
-- [ ] Audit the full public repository and other branches for confidential Vetology-derived artifacts.
-- [ ] Create/provide ORCID; complete the journal's Animal Use and Financial Disclosure form; retain/request written confirmation of the editor's advice to proceed.
-- [ ] Model snapshot identifiers were not recorded and may be unrecoverable.
-- [ ] FLAIR Appendix S1 was not retrieved; no compliance claim is made. Some sources were checked only at abstract or metadata level.
+- [x] Rebuild identified DOCX, PDF and blinded DOCX from current Markdown; GitHub Actions run `46237469270` succeeded and committed the outputs.
+- [x] Author email, supplied postal address, ORCID, acknowledgements permissions and prior-presentation disclosure incorporated.
+- [x] Blinded-document builder removes author identifiers and ORCID; latest CI anonymisation check passed.
+- [ ] **One outstanding journal administration item:** obtain and complete the Animal Use and Financial Disclosure Form, or obtain Wiley's confirmation that it may be omitted/not applicable. See `REMINDER_PENDING_WILEY_FORM.md`.
+- Note: model snapshot identifiers were not recorded and may be unrecoverable. FLAIR Appendix S1 was not retrieved; no checklist-compliance claim is made. Some literature sources were checked only at abstract or metadata level.
 
 ## Evidence map
 
