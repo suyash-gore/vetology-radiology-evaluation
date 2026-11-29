@@ -42,8 +42,8 @@ A limited current-tree audit identified a tracked Week 4 single-case prediction 
 ## Status
 
 **Research manuscript content and declarations: updated.**  
-**DOCX, PDF and anonymized DOCX: regenerated and committed by successful GitHub Actions run.**  
+**DOCX, PDF and anonymized DOCX: regenerated and committed by successful GitHub Actions run `46237469270` (29 November 2026); all workflow steps passed, including anonymisation and output verification.**  
 **Visible repository branches: current-tree confidentiality scan passed after history rewrites.**  
-**Formal journal submission readiness: not certified** because corresponding-author contact/ORCID details, written acknowledgement permissions, journal ethics determination and Animal Use/Financial Disclosure form remain unresolved; visual page-by-page review and post-edit numerical consistency checks also remain outstanding.
+**Manuscript package: ready.** Author email, supplied postal address and ORCID are included in the identified manuscript; acknowledgements permissions and prior-presentation disclosure are confirmed; editor's reported advice to proceed is recorded without claiming ethics approval. The blinded manuscript build passed its automated leak check. **One journal administration item remains pending:** the Animal Use and Financial Disclosure Form, to be clarified with Wiley when the author returns.
 
-Remaining tasks: regenerate DOCX/PDF from this canonical Markdown; re-run statistical/text consistency tests; inspect rendered pages; audit current repository and Git history for prohibited data; complete the target journal's forms and obtain editorial determination about ethics requirements.
+Remaining task: when the author is ready, ask Wiley whether the Animal Use and Financial Disclosure Form should be completed as not applicable for this report-text-only study or may be omitted. Do not claim the journal has waived it before confirmation.
