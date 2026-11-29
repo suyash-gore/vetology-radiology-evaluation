@@ -29,19 +29,21 @@ The author's clarification applies the restriction to all source input formats, 
 
 ## Repository confidentiality cleanup
 
-The research branch history was rewritten to a new snapshot commit `cd48d4be16ae996d1291fb44e1b318e87fe311b8` parented before the Week 4 commit that introduced the case-level prediction JSON. The case-level JSON was removed from the current tree, and source workbook filenames/hashes were removed from Week 7 run manifests. The rewritten research branch history now starts from `7c9e1ec1f6668bdbdb47967b3826c28f036a4b14`, before the Week 4 case-level artifact was introduced. This does not rewrite other repository branches or external forks/caches; other branches still need a confidentiality scan.
+The research branch and all four other visible repository branches (`main`, `week-05/claude-code-rebuild`, `week-07/feline-thorax-and-canine-abdomen`, `week-07/gemini-model-evaluation`) were rewritten as clean snapshot commits parented before the Week 4 commits that introduced case-level prediction artifacts. The case-level prediction JSON and raw case response JSON were removed from all five current branch trees. Week 7 run manifests had source workbook filename/hash metadata removed on branches where those manifests existed. A recursive current-tree check of all five branch heads confirmed that neither case-level JSON file nor any XLSX/XLS/Parquet source dataset file remains in those trees. This does not purge external forks, caches, already-downloaded copies or direct access to unreferenced Git objects retained by GitHub; the repository owner may need GitHub Support if cached historical objects remain accessible.
 
 ## Verification and limitations
 
 This update is a disclosure/editorial change. No numerical results, confidence intervals, p-values, run identifiers or prompt hashes were intentionally changed. However, the previously reported 150 manuscript-to-statistical-output checks have not yet been rerun against this revised text. They must be rerun after document production.
 
-The previous v1.0 DOCX/PDF were stale. A GitHub Actions build workflow was added to regenerate the editable Word manuscript and review PDF from the canonical Markdown, generate an anonymized peer-review Word copy, and verify required sections/absence of author placeholders. The workflow build and push must be confirmed before claiming the generated files are current. Automated PDF text checks do not replace visual page-by-page inspection.
+The previous v1.0 DOCX/PDF were stale. GitHub Actions successfully regenerated and committed the updated deanonymized DOCX, review PDF and anonymized peer-review DOCX. The workflow reported 27 PDF pages, 10 wide tables arranged across 3 landscape sections, required ethics/AI-use/Supplementary Table S1 text present, and no author-confirmation placeholders. Continuous line numbering is added by the document builder. Automated checks do not replace visual page-by-page inspection.
 
 A limited current-tree audit identified a tracked Week 4 single-case prediction artifact containing a case identifier and case-level model predictions, plus Week 7 run manifests containing source workbook filenames and hashes. The case-level artifact was deleted from the current branch, and source workbook filename/hash fields were removed from the four current Week 7 manifests. The current output directories now retain only run metadata. However, the single-case artifact is still present in an earlier public Git commit (bdb9952c6294), and the GitHub contents API cannot rewrite/purge that historical object. A full history rewrite and verification are therefore required before claiming the public repository is free of previously committed Vetology-derived material.
 
 ## Status
 
-**Research manuscript content: updated from the author's confirmations.**  
-**Formal submission readiness: not yet certified.**
+**Research manuscript content and declarations: updated.**  
+**DOCX, PDF and anonymized DOCX: regenerated and committed by successful GitHub Actions run.**  
+**Visible repository branches: current-tree confidentiality scan passed after history rewrites.**  
+**Formal journal submission readiness: not certified** because corresponding-author contact/ORCID details, written acknowledgement permissions, journal ethics determination and Animal Use/Financial Disclosure form remain unresolved; visual page-by-page review and post-edit numerical consistency checks also remain outstanding.
 
 Remaining tasks: regenerate DOCX/PDF from this canonical Markdown; re-run statistical/text consistency tests; inspect rendered pages; audit current repository and Git history for prohibited data; complete the target journal's forms and obtain editorial determination about ethics requirements.
