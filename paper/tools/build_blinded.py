@@ -19,6 +19,7 @@ docx = target.with_suffix(".docx")
 text = source.read_text(encoding="utf-8")
 
 text = re.sub(r"^\*\*Author:\*\*.*$", "**Author:** [Blinded for peer review]", text, flags=re.M)
+text = re.sub(r"^\*\*ORCID:\*\*.*$", "**ORCID:** [Blinded for peer review]", text, flags=re.M)
 text = re.sub(r"^\*\*Affiliation:\*\*.*$", "**Affiliation:** [Blinded for peer review]", text, flags=re.M)
 text = re.sub(r"^\*\*Corresponding author:\*\*.*$", "**Corresponding author:** [Blinded for peer review]", text, flags=re.M)
 text = re.sub(r"^\*\*Previous presentation:\*\*.*$", "**Previous presentation:** [Details withheld for double-anonymized review]", text, flags=re.M)
