@@ -11,6 +11,8 @@ on:
     paths:
       - "paper/Research_Paper_Final_Candidate_v1.0.md"
       - "paper/tools/build_docx.py"
+      - "paper/tools/build_blinded.py"
+      - "paper/tools/render_figures.js"
       - "paper/figures/**"
       - ".github/workflows/build-manuscript.yml"
   workflow_dispatch:
