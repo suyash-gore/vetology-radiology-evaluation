@@ -213,6 +213,13 @@ def postprocess(path):
         else:
             elems[end].addnext(section_break('landscape'))
         elems[start].addprevious(section_break('portrait'))
+    # Continuous line numbering is required by the target journal for both blinded and unblinded files.
+    for section in doc.sections:
+        ln = OxmlElement('w:lnNumType')
+        ln.set(qn('w:countBy'), '1')
+        ln.set(qn('w:restart'), 'continuous')
+        ln.set(qn('w:distance'), '360')
+        section._sectPr.append(ln)
     doc.save(path)
     return len(ranges), len(wide_idx)
 
