@@ -4,6 +4,10 @@
 
 **Affiliation:** Independent researcher (no institutional affiliation).
 
+**Corresponding author:** Suyash Kishor Gore; suyashgore.23@gmail.com; Lower Parel, Mumbai, Maharashtra, India, 400013.
+
+**Previous presentation:** A preliminary version of this work was presented as a static webpage during Week 5 of the Vetology Free Training Program.
+
 **Running title:** LLMs for Veterinary Report Text
 
 **Study context:** Vetology Free Training Program.
@@ -430,7 +434,7 @@ General-purpose LLMs classified veterinary radiology report text, not images, wi
 
 **Data and code availability.** The public repository contains research code, approved prompt text and non-confidential run metadata only. No Vetology input data or dataset files are included. In accordance with the Vetology Free Training Program requirements, raw inputs, encoded inputs, manually scored or majority-vote reference input files, case-level records, report text, prediction-level outputs and evaluation workbooks are not included in this manuscript, supplementary files or public repository. Only aggregate, non-identifying results are reported. Vetology granted permission for the programme data to be used for research and for publication of findings, prompts, methodology and supplementary research materials, subject to the exclusion of confidential input data and report text.
 
-**Ethics.** No separate institutional ethics committee approval or exemption was obtained. The work was conducted using existing report-text material supplied through the Vetology Free Training Program; Vetology granted permission for research use and publication of derived findings. This study involved no animal contact, intervention or prospective data collection. Programme data-use permission is not represented as institutional ethics approval. Any additional ethics determination required by the target journal must be addressed through the journal's editorial process before submission.
+**Ethics.** No separate institutional ethics committee approval or exemption was obtained. The work was conducted using existing report-text material supplied through the Vetology Free Training Program; Vetology granted permission for research use and publication of derived findings. This study involved no animal contact, intervention or prospective data collection. Programme data-use permission is not represented as institutional ethics approval. The author reports that, after being consulted about the absence of separate institutional approval or exemption, the journal editor advised the author to proceed with submission. This communication does not constitute institutional ethics approval or exemption.
 
 **Funding.** No financial grant, stipend or research funding was received. Vetology provided a one-week Claude Code guest pass through the programme Tech Advisor to support the Week 5 application rebuild. After the guest pass expired, the author personally paid the Claude subscription costs.
 
