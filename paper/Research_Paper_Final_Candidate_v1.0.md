@@ -18,7 +18,7 @@
 
 General-purpose large language models (LLMs) may help structure clinical text, but their performance on veterinary radiology reports is not well characterised. This retrospective pilot evaluated binary multi-condition classification of written veterinary radiology reports and examined dependence on reference-label workflow. GPT-4.1 mini classified 100 reports in each of three task cohorts: Canine Thorax (20 conditions), Feline Thorax (21) and Canine Abdomen (10). Models received only the Findings, Conclusions and Recommendations text; no images were analysed. Predictions were evaluated against original Vetology radiologist-created labels (Matrix 1) and a three-reviewer majority-vote research reference (Matrix 2). Reviewers were blinded to model outputs but could see Matrix 1 labels. Gemini was evaluated on Canine Thorax only. Specificity was at least 96.0% in all ten evaluations. With shared predictions, sensitivity was 5.43% versus 49.57% for Feline Thorax and 12.14% versus 65.43% for Canine Abdomen (Matrix 1 versus Matrix 2). Canine Thorax sensitivity was 12.01% versus 79.75% in separate batches; complementary common-batch rescoring yielded 12.01% versus 79.11%. Reference positive agreement was 12–24% (κ 0.03–0.13). Measured performance depended strongly on the reference-label workflow. Neither reference is established as clinical ground truth, and no clinical validity is implied.
 
-**Keywords:** large language models; veterinary radiology reports; text classification; reference standard; inter-reference agreement; reproducibility
+**Keywords:** information extraction; annotation workflow; diagnostic imaging informatics; retrospective study; model evaluation
 
 ---
 
