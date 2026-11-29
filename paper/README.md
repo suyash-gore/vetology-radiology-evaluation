@@ -1,8 +1,8 @@
 # Manuscript workspace
 
-**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. It is a **final-content candidate, and author approval is required. It is not submission-ready.** v0.9 was the baseline, and all earlier drafts (v0.1–v0.9) are kept unchanged.
+**Current manuscript:** `Research_Paper_Final_Candidate_v1.0.md` is the canonical source. Author factual clarifications have been incorporated. Working target: *Veterinary Radiology & Ultrasound* — Original Investigation. The source Markdown is updated; generated DOCX/PDF must be rebuilt after every source change.
 
-The manuscript uses a neutral, single-column scholarly layout. No target journal has been selected, so compliance with any publisher or journal is not claimed.
+The manuscript is a report-text classification pilot, not an image-interpretation or clinical validation study. It transparently states that no separate institutional ethics approval/exemption was obtained and distinguishes this from Vetology programme data-use/publication permission. Journal submission remains conditional on the journal's ethics determination and required forms.
 
 ## Current deliverables
 
@@ -27,10 +27,10 @@ python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --
 
 ## Current manuscript status
 
-- **Abstract:** 189 words.
-- **Main narrative:** 4,290 words, measured from Introduction to Conclusion with headings included. The count excludes tables, captions, declarations, references, appendices and S1.
-- **Statistics:** reproduced from the confidential bundle with output identical to the committed values except for the timestamp. Every manuscript table and Supplementary Table S1 was checked against `07_statistical_results.json`: 150 automated checks, 0 mismatches. No number was changed.
-- **Length:** the DOCX has 26 pages in total, with the main text through Acknowledgements on pages 1–19. The 6–10-page target is not met (decision D1 is still open).
+- **Abstract:** unstructured; within the previously reviewed 250-word journal limit.
+- **Main narrative:** approximately 4,290 words in the earlier v1.0 build; re-count after rebuild because the author-confirmed disclosure edits changed the source.
+- **Statistics:** the earlier v1.0 source passed 150 table/result consistency checks against the statistical register. Those checks must be rerun after substantive edits; no new numerical analysis was introduced in the author-declaration update.
+- **Length:** apply the target journal's current word-count and table/supplement rules at submission.
 
 ### Completed
 - [x] Evidence reconciliation: all ten evaluations; Tables 1–8 and S1; prompt SHA-256 digests; run manifests; reference metadata checked against Crossref.
@@ -44,12 +44,15 @@ python paper/tools/build_docx.py paper/Research_Paper_Final_Candidate_v1.0.md --
 - [x] Formatted Word manuscript with embedded figures, native tables, page numbers, landscape sections for wide tables, and a visual check of the rendered PDF.
 
 ### Outstanding before external submission
-- [ ] The author confirmations listed in `AUTHOR_CONFIRMATIONS_REQUIRED.md`: affiliation/ORCID, ethics particulars, funding, competing interests, AI-use wording, acknowledgement consent and permission to publish the prompts.
-- [ ] D-A: the Canine Thorax primary-batch decision is open. Common-batch rescoring remains exploratory.
-- [ ] Choice of target journal and application of its instructions (length, references, declarations, figure formats).
-- [ ] D1: the length target.
-- [ ] Model snapshot identifiers. These were not recorded and are probably unrecoverable.
-- [ ] FLAIR Appendix S1 has not been retrieved, so no compliance claim is made. Seven sources are verified only at abstract or metadata level.
+- [x] Author factual clarifications incorporated; see `AUTHOR_CONFIRMATIONS_REQUIRED.md`.
+- [x] Working target selected: Veterinary Radiology & Ultrasound — Original Investigation.
+- [x] Canine Thorax separate-batch and common-batch analyses both retained and explained.
+- [ ] Rebuild DOCX/PDF from current Markdown and verify outputs.
+- [ ] Rerun post-edit statistical/text consistency checks.
+- [ ] Audit the full public repository and other branches for confidential Vetology-derived artifacts.
+- [ ] Complete current journal forms and obtain the journal's ethics determination.
+- [ ] Model snapshot identifiers were not recorded and may be unrecoverable.
+- [ ] FLAIR Appendix S1 was not retrieved; no compliance claim is made. Some sources were checked only at abstract or metadata level.
 
 ## Evidence map
 
