@@ -21,13 +21,19 @@ The author has supplied the factual confirmations previously outstanding. They h
 | Canine Thorax batch design | Retain and disclose original separate-batch results and common-batch rescoring; both are part of the research | Both designs retained; common-batch rescoring is described as complementary exploratory paired analysis. |
 | Target journal | Adopt the previously recommended target as working target | Veterinary Radiology & Ultrasound — Original Investigation. |
 
+## Journal-specific upload requirements and remaining author metadata
+
+The current Veterinary Radiology & Ultrasound author instructions require a deanonymized and anonymized editable manuscript, continuous line numbering, a title page with corresponding-author postal address and email, 3–5 keywords not already in the title or abstract, a data-accessibility statement, an ORCID for each author, and the Animal Use and Financial Disclosure form. The abstract must be unstructured and no more than 250 words; Original Investigation limit is 6,000 words. Figures may be separate high-resolution PNG/TIFF/EPS files. The keyword list has been changed to five terms that do not repeat the title/abstract.
+
+**Not available in the supplied author confirmations or prior context:** corresponding-author email, postal address, and ORCID. These must not be fabricated. No ORCID is currently recorded.
+
 ## Remaining work is production/editorial, not another author questionnaire
 
-1. Rebuild the DOCX and PDF from the updated canonical Markdown.
+1. Rebuild the deanonymized DOCX/PDF and anonymized DOCX from the updated canonical Markdown; verify line numbering and removal of author-identifying details.
 2. Re-run statistical and manuscript-to-output consistency checks after editorial changes.
 3. Inspect the rebuilt documents page by page, including tables, figures, references and supplementary material.
-4. Complete the target journal's current author forms, including its animal-use and financial disclosure requirements; do not state that an ethics approval exists.
-5. Confirm the journal's editorial handling of the transparent statement that no separate institutional ethics approval/exemption was obtained.
+4. Supply corresponding-author email, postal address and ORCID; complete the journal's Animal Use and Financial Disclosure form without claiming an ethics approval that was not obtained.
+5. Obtain the journal editor's determination on whether this retrospective report-text-only study can be considered without separate institutional ethics approval/exemption; the published author instructions state that studies are expected to have ethics committee approval where such a committee exists.
 6. Audit the repository's current tracked tree and Git history for prohibited Vetology input files and confidential content. A current-file check alone cannot establish that prior commits contain no restricted material.
 
 ## Status
