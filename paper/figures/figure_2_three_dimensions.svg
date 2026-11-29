@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+<defs><style>.t{font:bold 32px Arial,sans-serif;fill:#172033}.h{font:bold 27px Arial,sans-serif;fill:#172033}.p{font:22px Arial,sans-serif;fill:#273449}.s{font:19px Arial,sans-serif;fill:#42526b}.a{fill:#edf4ff;stroke:#315f91;stroke-width:3;rx:24}.b{fill:#eef8f2;stroke:#367553;stroke-width:3;rx:24}.c{fill:#fff6e9;stroke:#a66a18;stroke-width:3;rx:24}.link{stroke:#718096;stroke-width:4;fill:none;stroke-dasharray:10 8}</style></defs>
+<text x="800" y="55" text-anchor="middle" class="t">Three connected dimensions of the study</text>
+<rect x="55" y="125" width="460" height="465" class="a"/>
+<text x="285" y="180" text-anchor="middle" class="h">1 · Research</text>
+<text x="95" y="245" class="p">Demonstrated in this pilot</text>
+<text x="105" y="300" class="s">• Multi-condition report-text classification</text>
+<text x="105" y="350" class="s">• Three datasets and two references</text>
+<text x="105" y="400" class="s">• Reference-set disagreement</text>
+<text x="105" y="450" class="s">• Model and run consistency analyses</text>
+<text x="105" y="530" class="s">Small, convenience samples; no clinical truth</text>
+<rect x="570" y="125" width="460" height="465" class="b"/>
+<text x="800" y="180" text-anchor="middle" class="h">2 · Engineering</text>
+<text x="610" y="245" class="p">Implemented evaluation controls</text>
+<text x="620" y="300" class="s">• Versioned prompts and run records</text>
+<text x="620" y="350" class="s">• Strict structured-output validation</text>
+<text x="620" y="400" class="s">• Reproducible offline scoring</text>
+<text x="620" y="450" class="s">• Registered statistical workflow</text>
+<text x="620" y="530" class="s">Further safeguards remain proposed</text>
+<rect x="1085" y="125" width="460" height="465" class="c"/>
+<text x="1315" y="180" text-anchor="middle" class="h">3 · Product / business</text>
+<text x="1125" y="245" class="p">Proposed Vetology direction</text>
+<text x="1135" y="300" class="s">• Structured, searchable report tags</text>
+<text x="1135" y="350" class="s">• Human review and correction</text>
+<text x="1135" y="400" class="s">• Clinic workflow and data export</text>
+<text x="1135" y="450" class="s">• Staged operational validation</text>
+<text x="1135" y="530" class="s">No demand, ROI or readiness measured</text>
+<path d="M515 355 H570 M1030 355 H1085" class="link"/>
+<text x="800" y="660" text-anchor="middle" class="s">Observed findings → engineering implications → product hypotheses; each step requires additional evidence before deployment</text>
+</svg>

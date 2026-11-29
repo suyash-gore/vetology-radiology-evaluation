@@ -1,0 +1,36 @@
+# Author confirmations and completion record
+
+**Manuscript:** Research_Paper_Final_Candidate_v1.0.md  
+**Working branch:** week-08/research-paper-development  
+**Updated:** 29 November 2026
+
+The author has supplied the factual confirmations previously outstanding. They have been incorporated into the manuscript; no missing facts have been invented.
+
+## Confirmed and incorporated
+
+| Topic | Author-confirmed position | Manuscript treatment |
+|---|---|---|
+| Affiliation | No current institutional or employment affiliation | Listed as independent researcher; no institutional affiliation asserted. ORCID omitted because none was supplied. |
+| Ethics | Vetology programme permission covered use of programme data and publication of derived findings; no separate institutional ethics approval or exemption was obtained | Explicitly distinguishes programme data permission from institutional ethics approval. Journal-specific ethics determination remains a submission requirement; no approval is claimed. |
+| Funding | No grant, stipend or direct financial funding. Vetology provided a one-week Claude Code guest pass through the Tech Advisor for the Week 5 rebuild; subsequent subscription was paid personally | Funding statement distinguishes in-kind guest access from financial funding. |
+| Competing interests | No employment, consulting, financial interest or formal affiliation with Vetology or BetterLogic; participation in the free programme and guest pass disclosed | Transparent competing-interests statement. |
+| AI tools | Disclose ChatGPT, NotebookLM and Claude Code and their respective contributions | Full disclosure added; evaluated GPT-4.1 mini and Gemini distinguished from writing/development tools. |
+| Acknowledgements | Include Zach Tungate, Akshay Rathod and Atharva Rajadhyaksha; exclude Dr. Parin Candy | Acknowledgements updated. |
+| Publication permission | Vetology permission covers research use and publication of findings, prompts, methodology and supplementary research materials, excluding confidential input data and report text | Data availability and Appendix A updated. |
+| Data confidentiality | No raw, encoded, manually scored/reference input datasets, case-level records, report text, predictions or evaluation workbooks in paper, supplements or public repository | Explicit prohibition stated in Data and code availability. |
+| Canine Thorax batch design | Retain and disclose original separate-batch results and common-batch rescoring; both are part of the research | Both designs retained; common-batch rescoring is described as complementary exploratory paired analysis. |
+| Target journal | Adopt the previously recommended target as working target | Veterinary Radiology & Ultrasound — Original Investigation. |
+
+## Remaining work is production/editorial, not another author questionnaire
+
+1. Rebuild the DOCX and PDF from the updated canonical Markdown.
+2. Re-run statistical and manuscript-to-output consistency checks after editorial changes.
+3. Inspect the rebuilt documents page by page, including tables, figures, references and supplementary material.
+4. Complete the target journal's current author forms, including its animal-use and financial disclosure requirements; do not state that an ethics approval exists.
+5. Confirm the journal's editorial handling of the transparent statement that no separate institutional ethics approval/exemption was obtained.
+6. Audit the repository's current tracked tree and Git history for prohibited Vetology input files and confidential content. A current-file check alone cannot establish that prior commits contain no restricted material.
+
+## Status
+
+**Author clarifications: complete. Research content and declarations: updated.**  
+**Formal journal submission readiness: pending document production, verification, repository confidentiality audit and the journal's ethics/forms determination.**

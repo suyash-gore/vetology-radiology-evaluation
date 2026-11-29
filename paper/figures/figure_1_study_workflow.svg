@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<defs><style>
+.t{font:bold 30px Arial,sans-serif;fill:#172033}.h{font:bold 24px Arial,sans-serif;fill:#172033}.p{font:21px Arial,sans-serif;fill:#273449}.s{font:18px Arial,sans-serif;fill:#42526b}.box{fill:#f5f7fb;stroke:#526581;stroke-width:2.5;rx:18}.ref{fill:#eef5ff;stroke:#315f91;stroke-width:2.5;rx:18}.warn{fill:#fff7e8;stroke:#a66a18;stroke-width:2.5;rx:18}.arr{stroke:#526581;stroke-width:4;fill:none;marker-end:url(#a)}
+</style><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12z" fill="#526581"/></marker></defs>
+<text x="800" y="52" text-anchor="middle" class="t">Study and evaluation workflow</text>
+<rect x="55" y="100" width="440" height="145" class="box"/>
+<text x="275" y="140" text-anchor="middle" class="h">Three pilot datasets</text>
+<text x="275" y="180" text-anchor="middle" class="p">Canine Thorax: 100 reports · 20 conditions</text>
+<text x="275" y="213" text-anchor="middle" class="s">Feline Thorax: 100 · 21 | Canine Abdomen: 100 · 10</text>
+<path d="M495 172 H565" class="arr"/>
+<rect x="575" y="100" width="440" height="145" class="box"/>
+<text x="795" y="140" text-anchor="middle" class="h">Report text only</text>
+<text x="795" y="180" text-anchor="middle" class="p">Findings · Conclusions · Recommendations</text>
+<text x="795" y="213" text-anchor="middle" class="s">Case IDs, labels and AI-generated fields excluded</text>
+<path d="M1015 172 H1085" class="arr"/>
+<rect x="1095" y="100" width="450" height="145" class="box"/>
+<text x="1320" y="140" text-anchor="middle" class="h">LLM classification</text>
+<text x="1320" y="180" text-anchor="middle" class="p">Binary condition tags</text>
+<text x="1320" y="213" text-anchor="middle" class="s">Strict JSON validation · 100 outputs per run</text>
+<rect x="490" y="275" width="620" height="65" class="warn"/>
+<text x="800" y="316" text-anchor="middle" class="p">No radiographic images were supplied or analysed</text>
+<path d="M1320 245 V390 H800 V430" class="arr"/>
+<rect x="575" y="440" width="450" height="125" class="box"/>
+<text x="800" y="485" text-anchor="middle" class="h">Offline scoring</text>
+<text x="800" y="525" text-anchor="middle" class="p">Confusion matrices · metrics · uncertainty</text>
+<path d="M385 655 V610 H700 V565" class="arr"/>
+<path d="M1215 655 V610 H900 V565" class="arr"/>
+<rect x="70" y="665" width="630" height="115" class="ref"/>
+<text x="385" y="708" text-anchor="middle" class="h">Matrix 1</text>
+<text x="385" y="748" text-anchor="middle" class="p">Original Vetology radiologist-created labels</text>
+<rect x="900" y="665" width="630" height="115" class="ref"/>
+<text x="1215" y="708" text-anchor="middle" class="h">Matrix 2</text>
+<text x="1215" y="748" text-anchor="middle" class="p">Three-reviewer majority-vote research reference</text>
+<text x="800" y="810" text-anchor="middle" class="s">FT and CA: shared prediction batches scored against both references | CT: separate batches; common-batch rescoring exploratory</text>
+</svg>
