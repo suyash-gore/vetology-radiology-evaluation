@@ -115,3 +115,10 @@ The author has now supplied the following information after this audit:
 - Animal Use and Financial Disclosure form: author cannot find it. Wiley's author instructions state it is available through “Resources; Instructions and Forms” in the journal's Research Exchange submission platform. If it is not visible, contact vru.office@wiley.com to request the current form.
 
 **Current remaining author actions:** obtain an ORCID iD; download and complete the journal form; retain/request written confirmation of the editor's response; and verify whether the supplied postal address is sufficiently detailed for the portal. The corresponding email, supplied address, prior-presentation disclosure and author confirmations have been incorporated into the canonical Markdown. The DOCX/PDF/blinded DOCX must be rebuilt and the anonymized copy rechecked after these changes.
+
+
+## ORCID update (29 November 2026)
+
+The author supplied ORCID **https://orcid.org/0009-0003-0093-9528**. It has been added to the canonical manuscript title information. The blinded-document builder now removes the ORCID line.
+
+The Animal Use and Financial Disclosure form remains outstanding. The current official author guidelines explicitly state that authors must complete and upload this form. It cannot be marked optional or omitted merely because the portal link is unavailable. If the author cannot access “Resources; Instructions and Forms”, request the form directly from **vru.office@wiley.com**. Complete it truthfully for the report-text-only study; do not claim animal approval or exemption that was not obtained.
