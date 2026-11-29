@@ -27,11 +27,15 @@ The author supplied vetology-free-training-program.html. Its relevant provisions
 
 The author's clarification applies the restriction to all source input formats, including raw, encoded and manually scored/reference input files. Only aggregate, non-identifying results are reported.
 
+## Repository confidentiality cleanup
+
+The research branch history was rewritten to a new snapshot commit `cd48d4be16ae996d1291fb44e1b318e87fe311b8` parented before the Week 4 commit that introduced the case-level prediction JSON. The case-level JSON was removed from the current tree, and source workbook filenames/hashes were removed from Week 7 run manifests. The rewritten research branch history now starts from `7c9e1ec1f6668bdbdb47967b3826c28f036a4b14`, before the Week 4 case-level artifact was introduced. This does not rewrite other repository branches or external forks/caches; other branches still need a confidentiality scan.
+
 ## Verification and limitations
 
 This update is a disclosure/editorial change. No numerical results, confidence intervals, p-values, run identifiers or prompt hashes were intentionally changed. However, the previously reported 150 manuscript-to-statistical-output checks have not yet been rerun against this revised text. They must be rerun after document production.
 
-The previous v1.0 DOCX/PDF were built from the earlier Markdown and are therefore stale until rebuilt. The GitHub connector in this session supports UTF-8 text updates but does not provide a local repository checkout or reliable binary document rebuild. No claim is made that the Word/PDF files have been regenerated or visually inspected.
+The previous v1.0 DOCX/PDF were stale. A GitHub Actions build workflow was added to regenerate the editable Word manuscript and review PDF from the canonical Markdown, generate an anonymized peer-review Word copy, and verify required sections/absence of author placeholders. The workflow build and push must be confirmed before claiming the generated files are current. Automated PDF text checks do not replace visual page-by-page inspection.
 
 A limited current-tree audit identified a tracked Week 4 single-case prediction artifact containing a case identifier and case-level model predictions, plus Week 7 run manifests containing source workbook filenames and hashes. The case-level artifact was deleted from the current branch, and source workbook filename/hash fields were removed from the four current Week 7 manifests. The current output directories now retain only run metadata. However, the single-case artifact is still present in an earlier public Git commit (bdb9952c6294), and the GitHub contents API cannot rewrite/purge that historical object. A full history rewrite and verification are therefore required before claiming the public repository is free of previously committed Vetology-derived material.
 
