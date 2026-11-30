@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Labels Define the Score · Vetology Week 9</title>
+<meta name="description" content="Week 9 final research presentation: LLM classification of veterinary radiology report text across three datasets and two reference-label workflows.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+
+<main class="viewport">
+<div class="stage" id="stage">
+
+<!-- ============ SLIDE 1 · RESEARCH QUESTION (0:20) ============ -->
+<section class="slide slide-dark" data-title="Research question" data-time="20">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Vetology LLC · Week 9</span>
+    <span class="slide-tag">Final research presentation</span>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Report-text classification · three datasets · two reference workflows</p>
+    <h1>Can an LLM turn radiology <em>report text</em> into reliable condition labels?</h1>
+    <p class="hero-sub">And how much does the answer depend on <strong>whose labels</strong> we score it against?</p>
+    <div class="pills">
+      <span class="pill">Presented by Suyash Gore</span>
+      <span class="pill">Research paper · Final Candidate v1.0</span>
+      <span class="pill pill-warn">Text only — no radiographic images analysed</span>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div><b>3</b><span>datasets</span></div>
+    <div><b>300</b><span>radiology reports</span></div>
+    <div><b>5,100</b><span>report–condition pairs per reference</span></div>
+    <div><b>10</b><span>reference-based evaluations</span></div>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">0:20 · 42 words</p>
+    <p>Vetology's reports hold rich clinical information, but it is locked in free text. My question: can a general-purpose LLM turn report text — not images — into reliable condition labels? And how much does the answer depend on whose labels we score it against?</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 · PROJECT EVOLUTION (0:35) ============ -->
+<section class="slide" data-title="Project evolution" data-time="35">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Project evolution</span>
+    <span class="slide-tag">02</span>
+  </header>
+  <h2>Five stages, three datasets.</h2>
+  <p class="lede">One engineering iteration and three experimental applications, all built from the same evaluation method.</p>
+
+  <ol class="timeline">
+    <li class="tl tl-ct">
+      <span class="tl-week">Week 4</span>
+      <span class="tl-kind">Original build</span>
+      <h3>Canine Thorax</h3>
+      <p>Python application written by hand</p>
+      <dl><dt>LLM</dt><dd>GPT-4.1 mini</dd><dt>Prompt</dt><dd>CT Master V1.3</dd></dl>
+    </li>
+    <li class="tl tl-ct tl-eng">
+      <span class="tl-week">Week 5</span>
+      <span class="tl-kind">Engineering iteration</span>
+      <h3>Claude Code rebuild</h3>
+      <p>Same data, model and prompt; rebuilt architecture</p>
+      <dl><dt>LLM</dt><dd>GPT-4.1 mini</dd><dt>Prompt</dt><dd>CT Master V1.3</dd></dl>
+    </li>
+    <li class="tl tl-ct">
+      <span class="tl-week">Week 7 · App 1</span>
+      <span class="tl-kind">Second model</span>
+      <h3>Canine Thorax</h3>
+      <p>Model comparison (Canine Thorax only)</p>
+      <dl><dt>LLM</dt><dd>gemini-3.8-flash</dd><dt>Prompt</dt><dd>CT Master V1.3</dd></dl>
+    </li>
+    <li class="tl tl-ft">
+      <span class="tl-week">Week 7 · App 2</span>
+      <span class="tl-kind">New dataset</span>
+      <h3>Feline Thorax</h3>
+      <p>One batch scored against both references</p>
+      <dl><dt>LLM</dt><dd>GPT-4.1 mini</dd><dt>Prompt</dt><dd>FT Master V1.2</dd></dl>
+    </li>
+    <li class="tl tl-ca">
+      <span class="tl-week">Week 7 · App 3</span>
+      <span class="tl-kind">New dataset</span>
+      <h3>Canine Abdomen</h3>
+      <p>One batch scored against both references</p>
+      <dl><dt>LLM</dt><dd>GPT-4.1 mini</dd><dt>Prompt</dt><dd>CA Master V1.4</dd></dl>
+    </li>
+  </ol>
+
+  <div class="brackets" aria-hidden="false">
+    <div class="brk"><b>Canine Thorax</b>6 prediction batches · 6 evaluations (Weeks 4, 5 and 7)</div>
+    <div class="brk brk-ft"><b>Feline Thorax</b>1 shared batch · 2 evaluations</div>
+    <div class="brk brk-ca"><b>Canine Abdomen</b>1 shared batch · 2 evaluations</div>
+  </div>
+
+  <div class="count-row">
+    <div><b>3</b><span>datasets</span></div>
+    <div><b>5</b><span>application / development stages</span></div>
+    <div><b>8</b><span>prediction batches of 100 reports</span></div>
+    <div><b>10</b><span>evaluations</span></div>
+    <p class="count-note">Week 8: statistical analysis and the research manuscript.</p>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">0:35 · 76 words</p>
+    <p>The project evolved in five stages across three datasets. In Week 4 I built the Canine Thorax application by hand, using GPT-4.1 mini and Master Prompt V1.3. In Week 5, Claude Code rebuilt it: same data, model and prompt, better engineering. In Week 7 I ran three applications: Gemini on Canine Thorax with the same prompt, then Feline Thorax and Canine Abdomen with GPT and their own prompts. In total: eight prediction batches and ten evaluations.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 · METHODOLOGY (0:50) ============ -->
+<section class="slide" data-title="Methodology" data-time="50">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Methodology</span>
+    <span class="slide-tag">03</span>
+  </header>
+  <h2>Predictions evaluated against two reference workflows.</h2>
+
+  <div class="flow">
+    <div class="flow-step">
+      <span class="step-n">1</span>
+      <h4>100 reports per dataset</h4>
+      <p>First 100 populated records: a convenience sample</p>
+    </div>
+    <div class="flow-step">
+      <span class="step-n">2</span>
+      <h4>Report text only</h4>
+      <p>Findings · Conclusions · Recommendations<br><small>Case IDs, labels, AI-generated fields and images excluded</small></p>
+    </div>
+    <div class="flow-step">
+      <span class="step-n">3</span>
+      <h4>LLM + dataset prompt</h4>
+      <p>Temperature 0, with a master prompt pinned by SHA-256</p>
+    </div>
+    <div class="flow-step">
+      <span class="step-n">4</span>
+      <h4>Strict JSON output</h4>
+      <p>Every condition labelled <b>Positive</b> or <b>Negative</b>; invalid responses retried, never repaired</p>
+    </div>
+  </div>
+
+  <div class="method-grid">
+    <div class="ds-col">
+      <p class="mini-label">Conditions per report</p>
+      <div class="ds-chip ds-ct"><b>20</b> Canine Thorax</div>
+      <div class="ds-chip ds-ft"><b>21</b> Feline Thorax</div>
+      <div class="ds-chip ds-ca"><b>10</b> Canine Abdomen</div>
+      <p class="mini-note">Canine Thorax used separate prediction batches for the two references. Feline Thorax and Canine Abdomen scored <b>one shared batch</b> against both references.</p>
+    </div>
+
+    <article class="ref-card ref-m1">
+      <p class="ref-tag">Matrix 1</p>
+      <h3>LLM vs Vetology's original labels</h3>
+      <p>Condition-level predictions compared with Vetology's original radiologist-derived condition labels (Normal → Negative, Abnormal → Positive).</p>
+      <p class="ref-foot">It compares condition labels, not two complete narrative reports.</p>
+    </article>
+
+    <article class="ref-card ref-m2">
+      <p class="ref-tag">Matrix 2</p>
+      <h3>LLM vs research-team Gold Standard</h3>
+      <p>Suyash Gore, Zach Tungate and Akshay Rathod each labelled every condition independently; a <b>two-of-three majority</b> set the final label.</p>
+      <ul class="caveats">
+        <li>Reviewers could see the Matrix 1 labels</li>
+        <li>Individual reviewer files were deleted</li>
+        <li>Not radiologist adjudication</li>
+      </ul>
+    </article>
+
+    <div class="formula">
+      <p class="mini-label">Metrics</p>
+      <p><b>Sensitivity</b> = TP / (TP + FN)</p>
+      <p><b>Specificity</b> = TN / (TN + FP)</p>
+      <p class="mini-note">Report-level bootstrap 95% intervals in the paper.</p>
+      <button class="fig-btn" type="button" data-fig="assets/figure_1_study_workflow.png" data-cap="Paper Figure 1 · Study and evaluation workflow">View paper Figure 1</button>
+    </div>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">0:50 · 106 words</p>
+    <p>Each dataset is the first 100 reports. The model saw only the Findings, Conclusions and Recommendations: no case IDs, labels or images. It returned strict JSON: every condition Positive or Negative.</p>
+    <p>We evaluated the predictions against two references. For Feline Thorax and Canine Abdomen, the same prediction batch was scored against both. Canine Thorax used separate prediction batches in its primary evaluations, with an additional exploratory cross-scoring exercise.</p>
+    <p>Matrix 1 is Vetology's original radiologist-derived labels. Matrix 2 is our Gold Standard: three reviewers labelled independently; a two-of-three majority decided. Caveats: reviewers saw the Matrix 1 labels, individual files were deleted, and this was not radiologist adjudication.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 · RESULTS (1:15) ============ -->
+<section class="slide" data-title="Results across three datasets" data-time="75">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Results · six confusion matrices</span>
+    <span class="slide-tag">04</span>
+  </header>
+  <h2>Specificity holds. Sensitivity depends on the reference.</h2>
+
+  <div class="results">
+    <div class="cm-board">
+      <div class="cm-axis-top">
+        <span></span>
+        <span class="ds-h ds-ct">Canine Thorax<small>GPT-4.1 mini · Week 5 · 2,000 pairs</small></span>
+        <span class="ds-h ds-ft">Feline Thorax<small>GPT-4.1 mini · Week 7 · 2,100 pairs</small></span>
+        <span class="ds-h ds-ca">Canine Abdomen<small>GPT-4.1 mini · Week 7 · 1,000 pairs</small></span>
+      </div>
+
+      <div class="cm-row">
+        <div class="row-h"><b>Matrix 1</b><small>vs Vetology labels</small></div>
+        <div class="cm" data-tp="126" data-fn="923" data-fp="35" data-tn="916" data-sens="12.01" data-spec="96.32"></div>
+        <div class="cm" data-tp="29" data-fn="505" data-fp="37" data-tn="1529" data-sens="5.43" data-spec="97.64"></div>
+        <div class="cm" data-tp="34" data-fn="246" data-fp="23" data-tn="697" data-sens="12.14" data-spec="96.81"></div>
+      </div>
+      <div class="cm-row">
+        <div class="row-h"><b>Matrix 2</b><small>vs Gold Standard</small></div>
+        <div class="cm" data-tp="126" data-fn="32" data-fp="36" data-tn="1806" data-sens="79.75" data-spec="98.05"></div>
+        <div class="cm" data-tp="58" data-fn="59" data-fp="8" data-tn="1975" data-sens="49.57" data-spec="99.60"></div>
+        <div class="cm" data-tp="53" data-fn="28" data-fp="4" data-tn="915" data-sens="65.43" data-spec="99.56"></div>
+      </div>
+      <p class="cm-legend">Each matrix: rows = reference label (Positive / Negative), columns = model prediction (Positive / Negative). Cells: <span class="k k-tp">TP</span> <span class="k k-fn">FN</span> / <span class="k k-fp">FP</span> <span class="k k-tn">TN</span>. Counts are report–condition pairs. Canine Thorax used separate batches per reference.</p>
+    </div>
+
+    <aside class="insight">
+      <p class="mini-label">Same predictions, different reference</p>
+      <div class="delta">
+        <div><b>+44.1</b><span>pp sensitivity<br>Feline Thorax</span></div>
+        <div><b>+53.3</b><span>pp sensitivity<br>Canine Abdomen</span></div>
+      </div>
+      <p class="small">Matrix 2 minus Matrix 1 on one shared prediction batch. Canine Thorax showed +67.1 pp, but only in an <b>exploratory</b> cross-scoring of one batch.</p>
+      <hr>
+      <p class="mini-label">Why: the references disagree</p>
+      <ul class="facts">
+        <li>Matrix 1 marks <b>3.5–6.6×</b> as many pairs Positive</li>
+        <li>Cohen's κ between references: <b>0.03–0.13</b></li>
+        <li>Positive agreement: <b>12–24%</b></li>
+      </ul>
+      <p class="takeaway">This does not show that Matrix 2 is more correct. It shows that <b>the reference defines the score.</b></p>
+    </aside>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">1:15 · 137 words</p>
+    <p>Here are all six confusion matrices: three datasets, two references. Two patterns stand out.</p>
+    <p>First, specificity is high everywhere, at least 96 percent. The model rarely calls a condition Positive when the reference says Negative.</p>
+    <p>Second, sensitivity swings with the reference. Against Matrix 1 it is 5 to 12 percent; against Matrix 2, about 50 to 80 percent. For Feline Thorax and Canine Abdomen, these are the same predictions scored twice, and sensitivity rose 44 and 53 points just by changing the reference. An exploratory cross-scoring of Canine Thorax showed 67 points.</p>
+    <p>Why? The two references disagree. Matrix 1 labels three-and-a-half to six-and-a-half times as many pairs Positive, and Cohen's kappa between them is only 0.03 to 0.13. So this does not prove that Matrix 2 is more correct. It proves that the reference defines the score.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 · MODEL FAILURES (0:50) ============ -->
+<section class="slide" data-title="Model failures" data-time="50">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Where the model failed</span>
+    <span class="slide-tag">05</span>
+  </header>
+  <h2>The model mostly failed by missing conditions.</h2>
+  <p class="lede">Against Matrix 1, false negatives far outnumber false positives in every dataset.</p>
+
+  <div class="fail-grid">
+    <div class="fnfp">
+      <p class="mini-label">Matrix 1 errors · false negatives vs false positives</p>
+      <div class="bar-row" data-fn="923" data-fp="35"><span class="bar-name">Canine Thorax</span></div>
+      <div class="bar-row" data-fn="505" data-fp="37"><span class="bar-name">Feline Thorax</span></div>
+      <div class="bar-row" data-fn="246" data-fp="23"><span class="bar-name">Canine Abdomen</span></div>
+      <p class="mini-note"><span class="k k-fn">FN</span> missed reference positives &nbsp; <span class="k k-fp">FP</span> unsupported positives. Bars share one scale.</p>
+      <p class="m2-contrast">Against <b>Matrix 2</b>, errors are far fewer: FN <b>32 · 59 · 28</b>, FP <b>36 · 8 · 4</b> (Canine Thorax · Feline Thorax · Canine Abdomen).</p>
+    </div>
+
+    <div class="examples">
+      <p class="mini-label">Observed · Matrix 1 · conditions detected / reference positives</p>
+      <div class="ex">
+        <b>0<small>/59</small></b>
+        <div><h4>Esophagitis</h4><p>Feline Thorax</p></div>
+      </div>
+      <div class="ex">
+        <b>0<small>/51</small></b>
+        <div><h4>Pneumonia</h4><p>Feline Thorax</p></div>
+      </div>
+      <div class="ex">
+        <b>2<small>/75</small></b>
+        <div><h4>Pancreatitis</h4><p>Canine Abdomen</p></div>
+      </div>
+      <p class="mini-note">Feline Thorax: only 66 Positive predictions in 2,100 pairs; 10 of 21 conditions were never predicted Positive.</p>
+    </div>
+
+    <div class="hypo">
+      <p class="mini-label">Possible explanations · not established</p>
+      <ul>
+        <li>The original labels may use information that is not in the report text (e.g. the images).</li>
+        <li>The two references may use different labelling thresholds or conventions.</li>
+        <li>Feline Thorax's conservative "Negative unless confirmed" prompt rule may contribute. This is confounded with dataset and prevalence.</li>
+        <li>Either reference may contain errors.</li>
+      </ul>
+      <p class="mini-note">No case-level report text is shown: source data is confidential.</p>
+    </div>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">0:50 · 102 words</p>
+    <p>Where did the model fail? Mostly by missing things. Against Matrix 1, false negatives far outnumber false positives: 923 versus 35 in Canine Thorax, 505 versus 37 in Feline Thorax, 246 versus 23 in Canine Abdomen.</p>
+    <p>Some conditions were almost never flagged: Feline esophagitis, zero of 59; Feline pneumonia, zero of 51; Canine Abdomen pancreatitis, two of 75.</p>
+    <p>Those are observations. The explanations are still hypotheses. The original labels may draw on information not in the text, such as the images. The references may use different thresholds. And the Feline prompt's conservative uncertainty rule may contribute, but that's confounded with the dataset.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 · MANUAL VS CLAUDE CODE (0:30) ============ -->
+<section class="slide" data-title="Manual coding vs Claude Code" data-time="30">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Manual coding vs Claude Code</span>
+    <span class="slide-tag">06</span>
+  </header>
+  <h2>Same method, stronger engineering, still human-led.</h2>
+
+  <div class="vs">
+    <div class="vs-col">
+      <p class="vs-h">Week 4 · written by hand</p>
+      <div class="vs-stats">
+        <div><b>12</b><span>modules</span></div>
+        <div><b>1,535</b><span>source lines</span></div>
+        <div><b>21</b><span>test functions</span></div>
+      </div>
+      <ul class="plain">
+        <li>Script-based blocks with near-duplicate loaders</li>
+        <li>Matrix 1 and Matrix 2 in separate code paths</li>
+        <li>Prompt loaded from file without an integrity check</li>
+        <li>The Matrix 2 evaluator source code was never in the repository</li>
+      </ul>
+    </div>
+    <div class="vs-arrow" aria-hidden="true">→</div>
+    <div class="vs-col vs-cc">
+      <p class="vs-h">Week 5 · Claude Code rebuild</p>
+      <div class="vs-stats">
+        <div><b>20</b><span>modules</span></div>
+        <div><b>3,173</b><span>source lines</span></div>
+        <div><b>338</b><span>test functions</span></div>
+      </div>
+      <ul class="ticks">
+        <li>One shared loader; reference labels kept separate</li>
+        <li>SHA-256 prompt checks; fail-fast configuration</li>
+        <li>Strict validation; tests with network access blocked</li>
+        <li>Replayed Week 4 predictions to reproduce both delivered matrices (documented)</li>
+      </ul>
+    </div>
+    <div class="vs-human">
+      <p class="mini-label">Human role · not autonomous</p>
+      <div class="hstat"><b>8</b><p>corrections to Claude Code's initial plan</p></div>
+      <div class="hstat"><b>9</b><p>explicit approval points before implementation</p></div>
+      <ul>
+        <li>Challenged an unsupported Matrix 2 loader assumption</li>
+        <li>Had a Matrix 1 case-limit option removed</li>
+        <li>Ran the Windows tests and both live batches</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="honest">Exact Week 4 replay parity is documented, but not re-verified here (original workbooks unavailable). Latest test log for Week 5: 326 passed, 9 skipped, 3 errors from deleted confidential fixtures. <b>No claim of better model accuracy or measured time savings.</b></p>
+
+  <div class="speaker">
+    <p class="cue">0:30 · 66 words</p>
+    <p>Manual coding versus Claude Code. My Week 4 application had 12 source modules and 21 test functions. The Claude Code rebuild has 20 modules and 338 test functions, with a shared loader, prompt hash checks and fail-fast configuration. Its exact replay of Week 4 results is documented. It wasn't autonomous: I made eight corrections to its plan. And it did not make the model more accurate.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 · BUSINESS + NEXT STEPS (0:40) ============ -->
+<section class="slide" data-title="Business relevance and next steps" data-time="40">
+  <header class="slide-head">
+    <span class="brand"><span class="brand-mark"></span>Business relevance · next steps</span>
+    <span class="slide-tag">07</span>
+  </header>
+  <h2>A human-in-the-loop report-structuring service for Vetology.</h2>
+
+  <div class="biz">
+    <div class="concept">
+      <p class="concept-flag">Proposed concept — not implemented, clinically validated or commercially assessed.</p>
+      <div class="bands">
+        <div class="band b1"><span>1</span><h4>Propose</h4><p>Ingest report text → primary model suggests condition tags <b>with supporting text</b></p></div>
+        <div class="band b2"><span>2</span><h4>Verify</h4><p>Independent check for source support, omissions and contradictions; uncertainty is flagged</p></div>
+        <div class="band b3"><span>3</span><h4>Human decides</h4><p>Qualified reviewer confirms, edits or rejects → approved structured output</p></div>
+      </div>
+      <p class="loop">↺ Reviewer-approved corrections go into a governed feedback store. No automatic live retraining.</p>
+      <p class="why"><b>Why a human must stay in the loop:</b> against Vetology's original labels, the model found only <b>5–12%</b> of positive conditions, while specificity stayed at least 96%. Automated tags alone would miss most reference positives.</p>
+      <div class="apps">
+        <span>Report retrieval &amp; tagging</span><span>Caseload analysis</span><span>Audit &amp; quality dashboards</span><span>Human-reviewed data exports</span>
+      </div>
+      <button class="fig-btn" type="button" data-fig="assets/figure_3_proposed_vetology_service.png" data-cap="Paper Figure 3 · Proposed workflow (concept only)">View paper Figure 3</button>
+    </div>
+
+    <div class="next">
+      <p class="mini-label">What should be done next</p>
+      <ol>
+        <li>Independent, documented reference-label process</li>
+        <li>Larger, representative, held-out datasets</li>
+        <li>Retained reviewer annotations and agreement analysis</li>
+        <li>Controlled prompt and repeat-run experiments</li>
+        <li>Human oversight and operational validation</li>
+      </ol>
+      <p class="close-line">Define the reference before trusting the score.</p>
+    </div>
+  </div>
+
+  <div class="speaker">
+    <p class="cue">0:40 · 85 words</p>
+    <p>Why this matters for Vetology. Structured, searchable condition tags could support report retrieval, caseload analysis, audit dashboards and data exports. The defensible design is human-in-the-loop: a model proposes tags with supporting text, a second check flags uncertainty, and a qualified reviewer decides. This is a proposed concept, not built or validated.</p>
+    <p>Next steps: an independent, documented reference process; larger held-out datasets; retained reviewer annotations; controlled prompt and repeat-run experiments; and operational validation. The core lesson: define the reference before you trust the score. Thank you.</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- Presenter notes -->
+<aside class="notes" id="notes" aria-live="polite">
+  <div class="notes-head">
+    <h4>Presenter notes</h4>
+    <span class="timer" id="timer" title="Elapsed time since the timer started. Press T to start or reset.">00:00</span>
+    <span class="budget" id="budget"></span>
+    <span class="notes-hint">N hides · T starts or resets the timer</span>
+  </div>
+  <div id="notes-body"></div>
+</aside>
+
+<!-- Figure overlay -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Paper figure" hidden>
+  <figure><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+  <button class="btn" id="lightbox-close" type="button">Close · Esc</button>
+</div>
+
+<!-- Control bar -->
+<nav class="bar" aria-label="Presentation controls">
+  <div class="bar-left">
+    <button class="nav-btn" id="prev" type="button" aria-label="Previous slide">‹</button>
+    <button class="nav-btn" id="next" type="button" aria-label="Next slide">›</button>
+    <span class="counter" id="counter">01 / 07</span>
+    <span class="title-now" id="title-now"></span>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <div class="bar-right">
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="notes-btn" type="button" aria-label="Toggle presenter notes">Notes</button>
+    <button class="btn" id="fs" type="button" aria-label="Toggle full screen">Full screen</button>
+    <span class="keys">← → Space · F · N</span>
+  </div>
+</nav>
+
+<script src="js/presentation.js"></script>
+</body>
+</html>
